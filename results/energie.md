@@ -1,0 +1,74 @@
+# Énergie et performances du GPU
+
+**Le raisonnement long multiplie l'énergie par 4 à 8 selon le modèle. Il n'apporte un gain net de réussite qu'à Qwen.** Muse léger offre le meilleur compromis : 92,5 % de réussite pour environ 0,1 kWh les 1 000 tâches réussies.
+
+## Mesure
+
+- **Carte** : une NVIDIA RTX PRO 6000 Blackwell Server Edition, limitée à 450 W. Les trois modèles y sont passés l'un après l'autre.
+- **Relevés** : un point toutes les 15 secondes pendant les 7 020 secondes de chaque campagne, soit 469 points et aucun trou.
+- **Contrôle** : l'énergie calculée depuis la puissance et celle du compteur de la carte diffèrent de moins de 0,3 %.
+- **Périmètre** : la carte GPU seule, sans le processeur, la ventilation ni l'alimentation du serveur.
+
+## Par modèle
+
+Les deux modes tournent ensemble, 15 essais en parallèle.
+
+| | Muse | Nano | Qwen, second passage |
+|---|---:|---:|---:|
+| Puissance moyenne | 448 W | 382 W | 367 W |
+| Énergie de la campagne | 874 Wh | 744 Wh | 715 Wh |
+| Tâches réussies | 2 041 | 1 209 | 2 194 |
+| **Énergie pour 1 000 réussites** | **428 Wh** | **615 Wh** | **326 Wh** |
+| Énergie par token généré | 0,49 J | 0,55 J | 0,59 J |
+| Tokens générés par seconde | 909 | 695 | 619 |
+| Mémoire GPU occupée | 84 Gio | 94 Gio | 86 Gio |
+| Entrée relue depuis le cache | 79 % | 71 % | 65 % |
+| Température maximale | 78 °C | 82 °C | 82 °C |
+
+**Le modèle le plus économe par token n'est pas le plus économe par tâche.** Muse dépense le moins par token, Qwen le moins par réussite, car il génère moins de tokens.
+
+## Par mode
+
+La carte ne mesure pas chaque mode séparément. L'énergie est donc **estimée** en la répartissant de deux façons : selon les tokens générés, puis selon la durée des essais. Le tableau donne l'intervalle entre les deux. Réussite sur les 530 tâches de référence.
+
+| Réglage | Réussite | Wh pour 1 000 réussites |
+|---|---:|---:|
+| Qwen sans raisonnement | 76,0 % | 87–105 |
+| **Muse léger** | **92,5 %** | **99–120** |
+| Nano léger | 90,8 % | 244–265 |
+| Qwen avec raisonnement | 90,4 % | 510–525 |
+| Muse fort | 90,8 % | 740–761 |
+| Nano fort | 92,1 % | 963–984 |
+
+| Passer du mode léger au mode fort | Énergie | Réussite |
+|---|---:|---:|
+| Muse | × 6,2 à 7,7 | − 1,7 point |
+| Nano | × 3,6 à 4,0 | + 1,3 point |
+| Qwen | × 4,9 à 6,1 | **+ 14,4 points** |
+
+Pour Muse et Nano, ces écarts de réussite sont trop faibles pour conclure. Seul Qwen a clairement besoin de raisonner sur ces tâches.
+
+**En euros**, à 0,20 €/kWh (hypothèse), 1 000 tâches réussies coûtent de 2 à 20 centimes d'électricité pour la carte, selon le réglage.
+
+## Ce qui limite chaque modèle
+
+- **Muse atteint la limite de puissance.** Il reste autour de 450 W pendant presque toute la campagne, à 2 157 MHz en moyenne, contre 2 380 à 2 405 MHz pour les deux autres. La limite le ralentit probablement, mais le compteur de bridage de la carte est resté à zéro : ce n'est donc pas confirmé.
+- **Nano et Qwen restent sous cette limite** la plupart du temps. Augmenter la puissance autorisée leur apporterait sans doute peu.
+- **Muse et Nano utilisent le décodage spéculatif**, qui propose plusieurs tokens d'avance. Ils en produisent en moyenne 3,4 et 2,2 par passe. Aucun relevé de ce type n'existe pour Qwen, où il semble inactif. L'activer pourrait changer son débit, ce qui reste à tester.
+
+## Limites
+
+- Une seule carte, une campagne par réglage, 15 essais en parallèle. L'énergie par tâche serait différente avec une autre charge.
+- Les modèles n'ont pas la même quantification ni la même version du serveur. On compare des déploiements, pas seulement des modèles.
+- 1 à 3 % des tokens générés ne viennent pas des essais publiés : essais inachevés ou autres usages. Leur énergie est comptée dans les totaux.
+- L'énergie par mode est une estimation. Une mesure exacte demanderait une campagne séparée par mode.
+
+## Refaire les calculs
+
+Relevés dans [`data/gpu/`](../data/gpu), résultats dans [`energie.json`](energie.json) :
+
+```bash
+python3 scripts/energie.py
+```
+
+Le premier passage de Qwen figure aussi dans ces fichiers. Les tokens par passe du décodage spéculatif viennent des compteurs du serveur et ne sont pas recalculables ici.

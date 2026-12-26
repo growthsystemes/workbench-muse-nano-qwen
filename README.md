@@ -61,6 +61,16 @@ Pour Qwen, les verdicts variables incluent une troisième passe sur 106 tâches.
 
 [Analyse complète, exemples et recommandations](results/analyse-traces.md)
 
+## Énergie
+
+Mesures d'une carte RTX PRO 6000 limitée à 450 W, pendant les campagnes.
+
+- **Muse léger offre le meilleur compromis** : environ 0,1 kWh pour 1 000 tâches réussies, avec la meilleure réussite.
+- **Le raisonnement long coûte 4 à 8 fois plus d'énergie.** Seul Qwen y gagne nettement en réussite.
+- **Le plus économe par token n'est pas le plus économe par tâche** : Muse gagne par token, Qwen par tâche réussie, tous modes confondus.
+
+[Mesures, estimation par mode et limites](results/energie.md)
+
 ## Qwen : deux passages
 
 | Profil | Premier passage, réglages de Muse | Nouveau passage, réglages de Qwen | Écart, IC 95 % |
@@ -99,6 +109,8 @@ En gras, les réglages retenus. C'est surtout la consigne de Muse qui pénalisai
 | [`results/tableaux.md`](results/tableaux.md) | Tous les tableaux, écarts appariés et intervalles |
 | [`results/analyse-traces.md`](results/analyse-traces.md) | Analyse des échecs et des traces |
 | [`results/echecs.csv`](results/echecs.csv) | Les 358 échecs de la première passe, classés par catégorie |
+| [`results/energie.md`](results/energie.md) | Énergie et performances du GPU |
+| [`data/gpu/`](data/gpu) | Relevés du GPU toutes les 15 secondes |
 | [`results/analysis.json`](results/analysis.json) | Résultats agrégés |
 | [`results/rapport.html`](results/rapport.html) | Rapport interactif par tâche, à télécharger puis ouvrir dans un navigateur |
 | [`results/qwen-passage-1/`](results/qwen-passage-1/tableaux.md) | Comparaison d'origine, avec le premier passage de Qwen |

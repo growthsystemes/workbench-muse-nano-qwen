@@ -52,4 +52,7 @@ failed = {(m, t['profile'], t['case']) for m in ('muse', 'nano', 'qwen')
           for t in map(json.loads, (ROOT/f'data/{m}/trials.jsonl').open()) if t['block'] < 10 and not t['ok']}
 assert listed == failed
 print(f'\n{len(failed)} échecs classés')
+import energie
+assert energie.compute() == json.loads((ROOT/'results/energie.json').read_text())
+print('Énergie recalculée')
 print('Tous les contrôles passent.')

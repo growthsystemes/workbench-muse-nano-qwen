@@ -1,0 +1,122 @@
+{
+ "muse": {
+  "puissance_moyenne_w": 448.24,
+  "puissance_max_w": 454.4,
+  "energie_wh": 874.06,
+  "energie_compteur_wh": 874.03,
+  "frequence_moyenne_mhz": 2156.77,
+  "temperature_max_c": 78.0,
+  "memoire_max_gio": 83.86,
+  "tokens_par_seconde": 908.98,
+  "joules_par_token": 0.49,
+  "cache_pct": 79.4,
+  "tokens_hors_campagne_pct": 1.27,
+  "essais": 2237,
+  "reussites": 2041,
+  "wh_par_1000_reussites": 428.25,
+  "modes": {
+   "light": {
+    "essais": 1120,
+    "reussites": 1026,
+    "wh_par_1000_reussites_tokens": 98.64,
+    "wh_par_1000_reussites_temps": 120.0
+   },
+   "high": {
+    "essais": 1117,
+    "reussites": 1015,
+    "wh_par_1000_reussites_tokens": 761.43,
+    "wh_par_1000_reussites_temps": 739.84
+   }
+  }
+ },
+ "nano": {
+  "puissance_moyenne_w": 381.56,
+  "puissance_max_w": 448.0,
+  "energie_wh": 744.04,
+  "energie_compteur_wh": 743.14,
+  "frequence_moyenne_mhz": 2405.12,
+  "temperature_max_c": 82.0,
+  "memoire_max_gio": 94.47,
+  "tokens_par_seconde": 694.65,
+  "joules_par_token": 0.55,
+  "cache_pct": 71.27,
+  "tokens_hors_campagne_pct": 2.81,
+  "essais": 1327,
+  "reussites": 1209,
+  "wh_par_1000_reussites": 615.42,
+  "modes": {
+   "light": {
+    "essais": 667,
+    "reussites": 602,
+    "wh_par_1000_reussites_tokens": 243.52,
+    "wh_par_1000_reussites_temps": 265.32
+   },
+   "high": {
+    "essais": 660,
+    "reussites": 607,
+    "wh_par_1000_reussites_tokens": 984.25,
+    "wh_par_1000_reussites_temps": 962.63
+   }
+  }
+ },
+ "qwen": {
+  "puissance_moyenne_w": 366.76,
+  "puissance_max_w": 456.5,
+  "energie_wh": 715.19,
+  "energie_compteur_wh": 717.25,
+  "frequence_moyenne_mhz": 2380.26,
+  "temperature_max_c": 82.0,
+  "memoire_max_gio": 86.17,
+  "tokens_par_seconde": 619.31,
+  "joules_par_token": 0.59,
+  "cache_pct": 64.62,
+  "tokens_hors_campagne_pct": 1.43,
+  "essais": 2644,
+  "reussites": 2194,
+  "wh_par_1000_reussites": 325.97,
+  "modes": {
+   "light": {
+    "essais": 1324,
+    "reussites": 997,
+    "wh_par_1000_reussites_tokens": 86.75,
+    "wh_par_1000_reussites_temps": 104.63
+   },
+   "high": {
+    "essais": 1320,
+    "reussites": 1197,
+    "wh_par_1000_reussites_tokens": 525.22,
+    "wh_par_1000_reussites_temps": 510.33
+   }
+  }
+ },
+ "qwen-passage-1": {
+  "puissance_moyenne_w": 374.23,
+  "puissance_max_w": 454.8,
+  "energie_wh": 729.76,
+  "energie_compteur_wh": 729.09,
+  "frequence_moyenne_mhz": 2369.93,
+  "temperature_max_c": 82.0,
+  "memoire_max_gio": 86.17,
+  "tokens_par_seconde": 598.57,
+  "joules_par_token": 0.63,
+  "cache_pct": 60.37,
+  "tokens_hors_campagne_pct": 0.33,
+  "essais": 3446,
+  "reussites": 2457,
+  "wh_par_1000_reussites": 297.01,
+  "modes": {
+   "light": {
+    "essais": 1723,
+    "reussites": 878,
+    "wh_par_1000_reussites_tokens": 56.41,
+    "wh_par_1000_reussites_temps": 82.77
+   },
+   "high": {
+    "essais": 1723,
+    "reussites": 1579,
+    "wh_par_1000_reussites_tokens": 430.8,
+    "wh_par_1000_reussites_temps": 416.14
+   }
+  }
+ }
+}
