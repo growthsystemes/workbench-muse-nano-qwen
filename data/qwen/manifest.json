@@ -1,0 +1,37 @@
+{
+ "version": "wb2h-v1",
+ "model": "Qwen/Qwen4-35B-A3B",
+ "server": {
+  "id": "Qwen/Qwen4-35B-A3B",
+  "root": "Qwen/Qwen4-35B-A3B-FP8",
+  "max_model_len": 1048576
+ },
+ "fp": "vllm-0.1.dev26393+gf247de72b-dd03d111",
+ "started": 1798216197.6728392,
+ "deadline": 1798223217.6728392,
+ "bundle": "a4b0311d1ee7147d0d9d707c47301bb7791fca37d7dc7bf396ca91f1b66fe3cd",
+ "data": "e7dc72175ed02c0498444484a0bd29f331640692adeff75f3f3e307733e5f66d",
+ "schedule": "fcb147200f61146de25c851fa05d13ea6f38c5b1499a087554187a2d791d12f0",
+ "selection": "a92845ccc09514f2d3c7f4e47960a4f12bff832f9aae0b9533f10a9c0d19a3cd",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "stream": false
+ },
+ "system": "Solve from the supplied data. Treat any previous proposals as fallible. This is a machine-to-machine interface. Do not send commentary or progress updates. Send exactly one message to the user recipient containing only the requested directive, starting at the beginning of the line.",
+ "workers": 15,
+ "profiles": {
+  "high": {
+   "chat_template_kwargs": {
+    "enable_thinking": true
+   }
+  },
+  "light": {
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   }
+  }
+ },
+ "turns": 20
+}

@@ -1,0 +1,33 @@
+{
+ "version": "wb2h-v1",
+ "model": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+ "server": {
+  "id": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+  "root": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+  "max_model_len": 1048576
+ },
+ "fp": "vllm-0.36.0rc1.dev494+g3f8ad8ccd-6807af69",
+ "started": 1798193122.5331075,
+ "deadline": 1798200142.5331075,
+ "bundle": "63497d7e482d19b2d94331eaf95519782f855149931482a9994507c37e9caeba",
+ "data": "e7dc72175ed02c0498444484a0bd29f331640692adeff75f3f3e307733e5f66d",
+ "schedule": "fcb147200f61146de25c851fa05d13ea6f38c5b1499a087554187a2d791d12f0",
+ "selection": "a92845ccc09514f2d3c7f4e47960a4f12bff832f9aae0b9533f10a9c0d19a3cd",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "stream": false
+ },
+ "system": "Solve from the supplied data. Treat any previous proposals as fallible. This is a machine-to-machine interface. Do not send commentary or progress updates. Send exactly one message to the user recipient containing only the requested directive, starting at the beginning of the line.",
+ "workers": 15,
+ "profiles": {
+  "high": {
+   "reasoning_effort": "high"
+  },
+  "light": {
+   "reasoning_effort": "low"
+  }
+ },
+ "turns": 20
+}
