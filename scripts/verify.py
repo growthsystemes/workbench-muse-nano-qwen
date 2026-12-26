@@ -46,4 +46,10 @@ for arm in sorted({t['profile'] for t in pilot}):
     v = [t for t in pilot if t['profile'] == arm]
     assert len(v) == 160
     print(f"{arm:18} {sum(t['ok'] for t in v)}")
+import csv
+listed = {(r['modele'], r['profil'], r['case']) for r in csv.DictReader((ROOT/'results/echecs.csv').open())}
+failed = {(m, t['profile'], t['case']) for m in ('muse', 'nano', 'qwen')
+          for t in map(json.loads, (ROOT/f'data/{m}/trials.jsonl').open()) if t['block'] < 10 and not t['ok']}
+assert listed == failed
+print(f'\n{len(failed)} échecs classés')
 print('Tous les contrôles passent.')

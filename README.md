@@ -52,6 +52,15 @@ Muse et Qwen ont rejoué toutes les tâches avec une deuxième graine. Nano n'a 
 
 Pour Qwen, les verdicts variables incluent une troisième passe sur 106 tâches.
 
+## Ce que montrent les traces
+
+- **Muse et Nano en font trop, Qwen avec raisonnement pas assez.** Les écritures en trop ou non demandées pèsent 48 à 59 % des échecs de Muse et de Nano, contre 16 % pour Qwen, qui échoue surtout en n'écrivant rien ou pas tout.
+- **Les échecs sont concentrés.** Dans les cinq réglages proches, 5 gabarits sur 53 portent 41 % des échecs.
+- **Certaines références sont discutables.** Dans trois familles de tâches, le code de WorkBench applique une règle absente de la demande. Sans ces 40 tâches, les scores montent d'environ deux points et les conclusions ne changent pas.
+- **Deux signaux d'alerte.** Le quart des essais les plus longs réussit à 73–80 % dans les cinq réglages proches, contre 95–100 % pour le quart le plus court. Quand Muse et un autre modèle produisent les mêmes écritures, Muse réussit à plus de 97 %, contre environ 60 % sinon.
+
+[Analyse complète, exemples et recommandations](results/analyse-traces.md)
+
 ## Qwen : deux passages
 
 | Profil | Premier passage, réglages de Muse | Nouveau passage, réglages de Qwen | Écart, IC 95 % |
@@ -77,7 +86,7 @@ En gras, les réglages retenus. C'est surtout la consigne de Muse qui pénalisai
 - « Léger » n'a pas le même sens partout : effort `low` pour Muse et Nano, raisonnement désactivé pour Qwen.
 - Les durées dépendent de la charge et de la version de vLLM, différente pour chaque modèle. Les tokens dépendent du tokenizer. Aucun coût financier n'est estimé.
 - Le juge contrôle l'état final, pas chaque affirmation du texte.
-- Les prompts complets, les réponses et le raisonnement des modèles n'ont pas été conservés.
+- Les réponses et le raisonnement n'ont pas été conservés pendant ces campagnes. L'analyse des traces s'appuie aussi sur des campagnes voisines, aux réglages différents.
 
 ## Contenu
 
@@ -88,6 +97,8 @@ En gras, les réglages retenus. C'est surtout la consigne de Muse qui pénalisai
 | `data/<passage>/manifest.json` | Modèle servi, version du serveur, consigne, paramètres, empreintes |
 | [`data/schedule.json`](data/schedule.json) | Ordre des essais, fixé avant la campagne |
 | [`results/tableaux.md`](results/tableaux.md) | Tous les tableaux, écarts appariés et intervalles |
+| [`results/analyse-traces.md`](results/analyse-traces.md) | Analyse des échecs et des traces |
+| [`results/echecs.csv`](results/echecs.csv) | Les 358 échecs de la première passe, classés par catégorie |
 | [`results/analysis.json`](results/analysis.json) | Résultats agrégés |
 | [`results/rapport.html`](results/rapport.html) | Rapport interactif par tâche, à télécharger puis ouvrir dans un navigateur |
 | [`results/qwen-passage-1/`](results/qwen-passage-1/tableaux.md) | Comparaison d'origine, avec le premier passage de Qwen |
