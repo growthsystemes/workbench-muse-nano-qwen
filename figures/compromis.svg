@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-label="Muse léger réussit autant que les meilleurs, bien plus vite" font-family="system-ui, -apple-system, 'Segoe UI', 'Liberation Sans', Arial, sans-serif"><rect width="1000" height="520" rx="10" fill="#ffffff"/>
+<text x="28.0" y="38.0" font-size="21" fill="#191919" text-anchor="start" font-weight="650">Muse léger réussit autant que les meilleurs, bien plus vite</text>
+<text x="28.0" y="62.0" font-size="14" fill="#666666" text-anchor="start" font-weight="400">Réussite sur 530 tâches selon la durée médiane d’un essai. Barres : intervalle à 95 %.</text>
+<line x1="90.0" y1="419.1" x2="960.0" y2="419.1" stroke="#e7e7e7" stroke-width="1"/>
+<text x="80.0" y="423.1" font-size="13" fill="#666666" text-anchor="end" font-weight="400">70 %</text>
+<line x1="90.0" y1="366.7" x2="960.0" y2="366.7" stroke="#e7e7e7" stroke-width="1"/>
+<text x="80.0" y="370.7" font-size="13" fill="#666666" text-anchor="end" font-weight="400">75 %</text>
+<line x1="90.0" y1="314.4" x2="960.0" y2="314.4" stroke="#e7e7e7" stroke-width="1"/>
+<text x="80.0" y="318.4" font-size="13" fill="#666666" text-anchor="end" font-weight="400">80 %</text>
+<line x1="90.0" y1="262.0" x2="960.0" y2="262.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="80.0" y="266.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">85 %</text>
+<line x1="90.0" y1="209.7" x2="960.0" y2="209.7" stroke="#e7e7e7" stroke-width="1"/>
+<text x="80.0" y="213.7" font-size="13" fill="#666666" text-anchor="end" font-weight="400">90 %</text>
+<line x1="90.0" y1="157.3" x2="960.0" y2="157.3" stroke="#e7e7e7" stroke-width="1"/>
+<text x="80.0" y="161.3" font-size="13" fill="#666666" text-anchor="end" font-weight="400">95 %</text>
+<line x1="90.0" y1="105.0" x2="960.0" y2="105.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="80.0" y="109.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">100 %</text>
+<line x1="139.0" y1="440.0" x2="139.0" y2="445.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="139.0" y="462.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">8 s</text>
+<line x1="220.8" y1="440.0" x2="220.8" y2="445.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="220.8" y="462.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">10 s</text>
+<line x1="369.6" y1="440.0" x2="369.6" y2="445.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="369.6" y="462.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">15 s</text>
+<line x1="475.1" y1="440.0" x2="475.1" y2="445.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="475.1" y="462.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">20 s</text>
+<line x1="623.9" y1="440.0" x2="623.9" y2="445.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="623.9" y="462.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">30 s</text>
+<line x1="729.4" y1="440.0" x2="729.4" y2="445.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="729.4" y="462.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">40 s</text>
+<line x1="878.1" y1="440.0" x2="878.1" y2="445.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="878.1" y="462.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">60 s</text>
+<line x1="90.0" y1="440.0" x2="960.0" y2="440.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="960.0" y="484.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">Durée médiane d’un essai, échelle logarithmique</text>
+<line x1="218.3" y1="221.5" x2="218.3" y2="152.4" stroke="#257de0" stroke-width="2"/>
+<circle cx="218.3" cy="184.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="232.3" y="189.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Muse léger</text>
+<text x="232.3" y="206.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">92,5 %</text>
+<line x1="797.5" y1="243.3" x2="797.5" y2="164.3" stroke="#257de0" stroke-width="2"/>
+<circle cx="797.5" cy="201.8" r="8" fill="#ffffff" stroke="#257de0" stroke-width="2.5"/>
+<text x="783.5" y="223.8" font-size="14" fill="#191919" text-anchor="end" font-weight="600">Muse fort</text>
+<text x="783.5" y="240.8" font-size="13" fill="#666666" text-anchor="end" font-weight="400">90,8 %</text>
+<line x1="475.7" y1="239.3" x2="475.7" y2="166.2" stroke="#f47230" stroke-width="2"/>
+<circle cx="475.7" cy="201.8" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="489.7" y="206.8" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Nano léger</text>
+<text x="489.7" y="223.8" font-size="13" fill="#666666" text-anchor="start" font-weight="400">90,8 %</text>
+<line x1="856.1" y1="225.5" x2="856.1" y2="156.4" stroke="#f47230" stroke-width="2"/>
+<circle cx="856.1" cy="187.9" r="8" fill="#ffffff" stroke="#f47230" stroke-width="2.5"/>
+<text x="870.1" y="179.9" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Nano fort</text>
+<text x="870.1" y="196.9" font-size="13" fill="#666666" text-anchor="start" font-weight="400">92,1 %</text>
+<line x1="165.2" y1="415.1" x2="165.2" y2="298.6" stroke="#00b894" stroke-width="2"/>
+<circle cx="165.2" cy="355.8" r="8" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="181.2" y="360.8" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Qwen sans raisonnement</text>
+<text x="181.2" y="377.8" font-size="13" fill="#666666" text-anchor="start" font-weight="400">76,0 %</text>
+<line x1="687.6" y1="249.2" x2="687.6" y2="164.3" stroke="#00b894" stroke-width="2"/>
+<circle cx="687.6" cy="205.7" r="8" fill="#ffffff" stroke="#00b894" stroke-width="2.5"/>
+<text x="687.6" y="273.7" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">Qwen avec raisonnement</text>
+<text x="687.6" y="290.7" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">90,4 %</text>
+<circle cx="96.0" cy="496.0" r="6" fill="#666666" stroke="#ffffff" stroke-width="2"/>
+<text x="110.0" y="501.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Mode léger ou sans raisonnement</text>
+<circle cx="346.0" cy="496.0" r="6" fill="#ffffff" stroke="#666666" stroke-width="2.5"/>
+<text x="360.0" y="501.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Mode fort ou avec raisonnement</text>
+</svg>

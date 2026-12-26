@@ -1,0 +1,152 @@
+{
+ "muse": {
+  "requetes": 11651,
+  "secondes": {
+   "total": 98241.84,
+   "attente": 33.56,
+   "lecture": 2922.42,
+   "generation": 93306.13
+  },
+  "tokens": {
+   "entree": 99992794,
+   "cache": 79395072,
+   "generes": 6381040
+  },
+  "passes": {
+   "nombre": 1897363,
+   "secondes": 93340.54
+  },
+  "premier_token_s": {
+   "p50": 0.249,
+   "p90": 0.903
+  },
+  "speculatif": {
+   "proposes": [
+    1897359,
+    1897359,
+    1897359,
+    1897359,
+    1897359,
+    1897359,
+    1897359,
+    13425,
+    13425,
+    13425,
+    13425,
+    13425,
+    13425,
+    13425,
+    13425
+   ],
+   "acceptes": [
+    1334941,
+    936713,
+    680586,
+    515468,
+    399220,
+    328425,
+    275754,
+    885,
+    709,
+    589,
+    486,
+    416,
+    366,
+    313,
+    271
+   ]
+  },
+  "preemptions": 0,
+  "requetes_refusees": 0,
+  "appels_natifs": 0
+ },
+ "nano": {
+  "requetes": 6259,
+  "secondes": {
+   "total": 100839.82,
+   "attente": 168.33,
+   "lecture": 3126.27,
+   "generation": 96662.53
+  },
+  "tokens": {
+   "entree": 53102257,
+   "cache": 37847040,
+   "generes": 4876449
+  },
+  "passes": {
+   "nombre": 2210523,
+   "secondes": 96895.18
+  },
+  "premier_token_s": {
+   "p50": 0.482,
+   "p90": 1.869
+  },
+  "speculatif": {
+   "proposes": [
+    2210517,
+    2210517,
+    2210517
+   ],
+   "acceptes": [
+    1391439,
+    818390,
+    454999
+   ]
+  },
+  "preemptions": 0,
+  "requetes_refusees": 0,
+  "appels_natifs": 0
+ },
+ "qwen": {
+  "requetes": 11498,
+  "secondes": {
+   "total": 98309.05,
+   "attente": 47.31,
+   "lecture": 2726.78,
+   "generation": 94701.96
+  },
+  "tokens": {
+   "entree": 103865988,
+   "cache": 67113024,
+   "generes": 4347577
+  },
+  "passes": {
+   "nombre": 4336076,
+   "secondes": 94789.95
+  },
+  "premier_token_s": {
+   "p50": 0.288,
+   "p90": 0.486
+  },
+  "speculatif": null,
+  "preemptions": 0,
+  "requetes_refusees": 3,
+  "appels_natifs": 56
+ },
+ "qwen-passage-1": {
+  "requetes": 12640,
+  "secondes": {
+   "total": 97311.03,
+   "attente": 65.1,
+   "lecture": 3234.18,
+   "generation": 93040.84
+  },
+  "tokens": {
+   "entree": 112945590,
+   "cache": 68183808,
+   "generes": 4201974
+  },
+  "passes": {
+   "nombre": 4189335,
+   "secondes": 93093.52
+  },
+  "premier_token_s": {
+   "p50": 0.316,
+   "p90": 0.532
+  },
+  "speculatif": null,
+  "preemptions": 0,
+  "requetes_refusees": 0,
+  "appels_natifs": 21
+ }
+}

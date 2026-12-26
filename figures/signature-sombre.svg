@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-label="Muse sollicite le calcul, Nano et Qwen sollicitent la mémoire" font-family="system-ui, -apple-system, 'Segoe UI', 'Liberation Sans', Arial, sans-serif"><rect width="1000" height="400" rx="10" fill="#191919"/>
+<text x="28.0" y="38.0" font-size="21" fill="#efefef" text-anchor="start" font-weight="650">Muse sollicite le calcul, Nano et Qwen sollicitent la mémoire</text>
+<text x="28.0" y="62.0" font-size="14" fill="#9c9c9c" text-anchor="start" font-weight="400">Moyennes sur deux heures, 15 essais en parallèle, même carte.</text>
+<text x="28.0" y="100.0" font-size="15" fill="#efefef" text-anchor="start" font-weight="650">Unités de calcul matriciel</text>
+<text x="422.0" y="100.0" font-size="13" fill="#9c9c9c" text-anchor="end" font-weight="400">part du temps actives</text>
+<text x="28.0" y="132.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">Muse</text>
+<rect x="82.0" y="116.0" width="340.0" height="22.0" rx="4" fill="#222222"/>
+<path d="M82.0 116.0h177.2q4 0 4 4v14.0q0 4 -4 4h-177.2z" fill="#338ced"/>
+<text x="432.0" y="132.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">53 %</text>
+<text x="28.0" y="164.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">Nano</text>
+<rect x="82.0" y="148.0" width="340.0" height="22.0" rx="4" fill="#222222"/>
+<path d="M82.0 148.0h36.8q4 0 4 4v14.0q0 4 -4 4h-36.8z" fill="#e76624"/>
+<text x="432.0" y="164.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">12 %</text>
+<text x="28.0" y="196.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">Qwen</text>
+<rect x="82.0" y="180.0" width="340.0" height="22.0" rx="4" fill="#222222"/>
+<path d="M82.0 180.0h58.2q4 0 4 4v14.0q0 4 -4 4h-58.2z" fill="#00a888"/>
+<text x="432.0" y="196.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">18 %</text>
+<text x="514.0" y="100.0" font-size="15" fill="#efefef" text-anchor="start" font-weight="650">Mémoire de la carte</text>
+<text x="908.0" y="100.0" font-size="13" fill="#9c9c9c" text-anchor="end" font-weight="400">part du temps en transfert</text>
+<text x="514.0" y="132.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">Muse</text>
+<rect x="568.0" y="116.0" width="340.0" height="22.0" rx="4" fill="#222222"/>
+<path d="M568.0 116.0h110.6q4 0 4 4v14.0q0 4 -4 4h-110.6z" fill="#338ced"/>
+<text x="918.0" y="132.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">34 %</text>
+<text x="514.0" y="164.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">Nano</text>
+<rect x="568.0" y="148.0" width="340.0" height="22.0" rx="4" fill="#222222"/>
+<path d="M568.0 148.0h207.8q4 0 4 4v14.0q0 4 -4 4h-207.8z" fill="#e76624"/>
+<text x="918.0" y="164.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">62 %</text>
+<text x="514.0" y="196.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">Qwen</text>
+<rect x="568.0" y="180.0" width="340.0" height="22.0" rx="4" fill="#222222"/>
+<path d="M568.0 180.0h203.4q4 0 4 4v14.0q0 4 -4 4h-203.4z" fill="#00a888"/>
+<text x="918.0" y="196.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">61 %</text>
+<text x="28.0" y="246.0" font-size="15" fill="#efefef" text-anchor="start" font-weight="650">Puissance</text>
+<text x="422.0" y="246.0" font-size="13" fill="#9c9c9c" text-anchor="end" font-weight="400">part de la limite de 450 W</text>
+<text x="28.0" y="278.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">Muse</text>
+<rect x="82.0" y="262.0" width="340.0" height="22.0" rx="4" fill="#222222"/>
+<path d="M82.0 262.0h334.6q4 0 4 4v14.0q0 4 -4 4h-334.6z" fill="#338ced"/>
+<text x="432.0" y="278.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">100 %</text>
+<text x="28.0" y="310.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">Nano</text>
+<rect x="82.0" y="294.0" width="340.0" height="22.0" rx="4" fill="#222222"/>
+<path d="M82.0 294.0h284.3q4 0 4 4v14.0q0 4 -4 4h-284.3z" fill="#e76624"/>
+<text x="432.0" y="310.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">85 %</text>
+<text x="28.0" y="342.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">Qwen</text>
+<rect x="82.0" y="326.0" width="340.0" height="22.0" rx="4" fill="#222222"/>
+<path d="M82.0 326.0h273.1q4 0 4 4v14.0q0 4 -4 4h-273.1z" fill="#00a888"/>
+<text x="432.0" y="342.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">82 %</text>
+<text x="514.0" y="246.0" font-size="15" fill="#efefef" text-anchor="start" font-weight="650">Cache des conversations</text>
+<text x="908.0" y="246.0" font-size="13" fill="#9c9c9c" text-anchor="end" font-weight="400">part de l’espace réservé</text>
+<text x="514.0" y="278.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">Muse</text>
+<rect x="568.0" y="262.0" width="340.0" height="22.0" rx="4" fill="#222222"/>
+<path d="M568.0 262.0h19.8q4 0 4 4v14.0q0 4 -4 4h-19.8z" fill="#338ced"/>
+<text x="918.0" y="278.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">7,0 %</text>
+<text x="514.0" y="310.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">Nano</text>
+<rect x="568.0" y="294.0" width="340.0" height="22.0" rx="4" fill="#222222"/>
+<path d="M568.0 294.0h33.7q4 0 4 4v14.0q0 4 -4 4h-33.7z" fill="#e76624"/>
+<text x="918.0" y="310.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">11,1 %</text>
+<text x="514.0" y="342.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">Qwen</text>
+<rect x="568.0" y="326.0" width="340.0" height="22.0" rx="4" fill="#222222"/>
+<path d="M568.0 326.0h14.7q4 0 4 4v14.0q0 4 -4 4h-14.7z" fill="#00a888"/>
+<text x="918.0" y="342.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">5,5 %</text>
+<text x="28.0" y="386.0" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">Le cache est réservé d’avance : la mémoire « occupée » (84 à 94 Gio) ne dit pas ce que les 15 essais utilisent vraiment.</text>
+</svg>

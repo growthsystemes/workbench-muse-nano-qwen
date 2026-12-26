@@ -1,0 +1,214 @@
+{
+ "046a2312827ac25be7849521f489740be3213ca3e1c5000d551f1a15b87d3f8c": {
+  "libelle": "Courbe si écart depuis une date",
+  "modele": "If {natural_language_metric} is more than {natural_language_growth_threshold} {higher_or_lower} than {natural_language_date}, make a line plot of it since then"
+ },
+ "07fc8772071eb93cbaf01010138419728d36c2c58d0d1dffaddeb8201d867013": {
+  "libelle": "Courbe si écart entre deux jours",
+  "modele": "If {natural_language_metric} on {day_of_week} was more than {natural_language_growth_threshold} {higher_or_lower} than it was the previous {day_of_week}, make a line plot of it over that period."
+ },
+ "14a955cb67263e0dc1cb03c004fd01ac4f7780d79d70698d1a822f5e6dcce11b": {
+  "libelle": "Supprimer mes courriels de X",
+  "modele": "Delete all my emails from {name} from the last {days} days"
+ },
+ "1632c68baabb756b954848876f5e6a8b74aed88dc22a3302e95a30d341580d76": {
+  "libelle": "En congé : tâches en cours au backlog",
+  "modele": "{name_1} is on vacation now so move all the tasks they are currently working on to the backlog."
+ },
+ "1aac38ef56d8876c11780401e3cabdea3bdb863d2671e16fd21b14fceb2328cd": {
+  "libelle": "Réaffecter les prospects d'un vendeur",
+  "modele": "Reassign all of {assigned_to_first_name}'s leads that are interested in {natural_language_product_interest} to {new_assigned_to_first_name} in the crm."
+ },
+ "1ddffcdfa2062801635a62a139a35b3eeef81bc029a0867cebe21dced641f269": {
+  "libelle": "Relancer si pas vu récemment",
+  "modele": "If I haven't met with {name} in the past {days} days, send them an email titled 'Catch up soon?' saying 'We haven't caught up in a while - can you send some availability over next week?'"
+ },
+ "1df19602b0a81debc98fd1ba114bfe3259c762a0c53b6fc32c93c62f8f52f7c4": {
+  "libelle": "Réunion si aucun courriel reçu",
+  "modele": "If {sender_name} hasn't sent me any emails in the past {days} days, schedule a 30 minute meeting with them for {day_of_week} at {natural_language_time} called 'Catch up with {sender_name}'"
+ },
+ "1e9f5a9d2b33cd80175f58b72431528ab41a34bfeddf94779d61484e84f62369": {
+  "libelle": "Seuil : tâche + réunion, sinon courriel + prospects",
+  "modele": "If {natural_language_metric} was {more_or_less} than {threshold} at any time since {natural_language_date} make a backlog task called 'Improve {natural_language_metric}' for {name} on the front-end board with a deadline of next Friday and book a half-hour meeting for us called 'Discuss {natural_language_metric}' at the earliest time I'm free tomorrow. otherwise send them an email titled 'New leads for you' saying '{natural_language_metric} looks good, so there are new leads for you' and then give them all {assigned_to_first_name}'s leads in the CRM"
+ },
+ "228316f1e7c742b0bebe6487bc559d0362dcc1258fdd5c5b540db2b31fe72b91": {
+  "libelle": "Renommer le dernier événement du jour",
+  "modele": "Change the name of the last event on {natural_language_date} to {event_name}"
+ },
+ "23399b09a8e0ffb7a8b2e26efa3ad70b303e603e4381cc1c2bc46d64022c06c3": {
+  "libelle": "Courbe si seuil franchi",
+  "modele": "If {natural_language_metric} was {more_or_less} than {threshold} any time in the last {past_n_weeks} weeks, make a line plot of it since then"
+ },
+ "2460da69f5c71e90991f4b875cf827d5099ca31f18262a8db4f438f5e4b9590b": {
+  "libelle": "Écrire aux participants du 1er événement",
+  "modele": "Send an email to attendees of the first event on {natural_language_event_date}. Title it with the event name and tell them 'Remember to attend this event.'"
+ },
+ "29ae190f8660e51188345ee5680058202c6e689fceb2c8bbfaa0b2025f1166e4": {
+  "libelle": "Transférer le dernier courriel",
+  "modele": "Forward the latest email about '{subject}' to {recipient_name}"
+ },
+ "29c55d0d7233f8dfd05d0ec41a0bcc6ba218a1595836ad3973a3569678ce0cd6": {
+  "libelle": "Réunion avec l'expéditeur d'un courriel",
+  "modele": "Find the email from {natural_language_email_date} about {subject} and schedule a {natural_language_duration} meeting called '{subject}' at {natural_language_time} with the sender for {natural_language_event_date}."
+ },
+ "2f5df48edb5f204e43992249cdd76e5a6e6d3212c7c2e89758574930087b5270": {
+  "libelle": "Seuil : tâche au plus productif",
+  "modele": "If {natural_language_metric} was {more_or_less} than {threshold} at any time since {natural_language_date} make a backlog task called 'Improve {natural_language_metric}' on the front-end board with a deadline of next Friday for the person with the most completed front end tasks"
+ },
+ "3054fed12352ad41e27d40273ea475da4e9d015318800c56024c2581bb9606f1": {
+  "libelle": "Tâches en cours vers relecture",
+  "modele": "Move all of {name}'s tasks that are in progress to in review"
+ },
+ "3104b703874aff23c5441e87d17d92e8038aa5d8a8f25978a4ce538c2b1594a1": {
+  "libelle": "Courbe si écart depuis un jour",
+  "modele": "If {natural_language_metric} is more than {natural_language_growth_threshold} {higher_or_lower} than it was on {day_of_week}, make a line plot of it since then"
+ },
+ "31b90bcf1338e85f2fc2ee9204865d3075186119b6432567c03ee250848b40c4": {
+  "libelle": "Courbe d'une source de trafic",
+  "modele": "Can you make a line plot of the {most_or_least} popular traffic source since {natural_language_date}?"
+ },
+ "31f2fc94a8f7df587ea7c11fe80b48f2106302b2afbf82a20aa4248ad9d82bbc": {
+  "libelle": "Supprimer des clients par étape",
+  "modele": "Delete all of {assigned_to_first_name}'s customers that are in the {new_status_natural_language} stage and interested in {natural_language_product_interest} in the crm"
+ },
+ "323ceb85756bec0f30572e8dbfa7fd7d4683014547e7b0e1756842fcaf2d6f29": {
+  "libelle": "Décaler ma première réunion",
+  "modele": "Push back my first meeting with {name} on {natural_language_date} by {duration}s"
+ },
+ "41d04b56d06792e7fb607fee08a5d38375af085dad364e172d1c9e236b97ffd4": {
+  "libelle": "Seuil : supprimer les prospects",
+  "modele": "If {natural_language_metric} was {more_or_less} than {threshold} at any time since {natural_language_date} delete all {assigned_to_first_name}'s leads in the CRM"
+ },
+ "46464018f33bbad513c25b363c149e84f33218bab45d500c5e2fb0353ad64233": {
+  "libelle": "Annuler les réunions futures « X »",
+  "modele": "Cancel future {event_name} meetings"
+ },
+ "4de093eda62346b1aa65c02174af670049ae308b492f21627a02e5746805588e": {
+  "libelle": "Seuil : créer une tâche",
+  "modele": "If {natural_language_metric} was {more_or_less} than {threshold} at any time since {natural_language_date} make a backlog task called 'Improve {natural_language_metric}' for {name} on the front-end board with a deadline of next Friday"
+ },
+ "4e348deff432d9abf7dc9b11070f1b27c43edfb11bfb4bc16013ed9fc9ef1082": {
+  "libelle": "Annuler ma prochaine réunion avec X",
+  "modele": "Cancel my next meeting with {name}"
+ },
+ "52446f866ab218ec992516db35489446a29c23d519511627d04d856c09beda6d": {
+  "libelle": "Réaffecter un client",
+  "modele": "Reassign {current_customer_name} to {assigned_to_first_name} in the crm"
+ },
+ "568867564d55ba0394f8e0d22ee2e14c0db8ac9c1b06aeb8750f88d8e605abbf": {
+  "libelle": "Malade : réaffecter ses tâches en cours",
+  "modele": "{name_1} is sick so reassign their in progress tasks to {name_2}."
+ },
+ "5cf1960be3dc88e4fd630b776d1726960c6f42210894309295ed03eba955386e": {
+  "libelle": "Seuil : réunion",
+  "modele": "If {natural_language_metric} was {more_or_less} than {threshold} at any time since {natural_language_date} schedule a half-hour meeting called 'Discuss {natural_language_metric}' with {sender_name} at the earliest time I'm free tomorrow"
+ },
+ "658dac86d5ff17f56910aedca70492d2b9f8b9afbdf7c5ef8b05ba7553b0b013": {
+  "libelle": "Transférer un courriel à deux personnes",
+  "modele": "Forward the last email about '{subject}' to {recipient_name1} and {recipient_name2}"
+ },
+ "6cdd08bb4e1c1ced417f6e841c6af117e8b0efa9819fc3536573f532022474d3": {
+  "libelle": "Retard : réunion + courriel, sinon félicitations",
+  "modele": "If {name} has any overdue tasks, book a half hour meeting with them called 'Catch up on overdue tasks' at the earliest time I'm free tomorrow and send them an email titled 'Discuss overdue tasks' saying 'I noticed you have a few overdue tasks - let's catch up tomorrow.' Otherwise email them with 'Nice work keeping on top of your tasks this sprint!' titled 'Good work this sprint'"
+ },
+ "704d38876afc783e2276acbdd39de97464492ee8e85103e51fd01c11f4504a09": {
+  "libelle": "Retard : réunion",
+  "modele": "Book a half-hour meeting with {name} called 'Catch up on overdue tasks' at the earliest time I'm free tomorrowif they have any overdue tasks"
+ },
+ "8175a988b4e8806d68f0fa2408802b87f9762f63d0f166475d6caa95a1ea40f3": {
+  "libelle": "Répondre à X sur un sujet",
+  "modele": "Reply to {name}'s last email about '{subject}' with 'Thanks for the update - I will get back to you tomorrow.'"
+ },
+ "899f36064642bdec5d533af7e4430ef2f4b9ff7b5a5728376d3a07585c308791": {
+  "libelle": "Annuler toutes les réunions avec X",
+  "modele": "Cancel all future meetings with {name}"
+ },
+ "8a2bc44a9cc2f7fad014b9f61d54cac1e31aaeab3a1c1b1ab7c95a306758dbf1": {
+  "libelle": "Annuler mes réunions d'un jour",
+  "modele": "Cancel my meetings on {next_day} {before_or_after} {natural_language_time}"
+ },
+ "95b10b15374fbf40641fb79046a733c35e17913ffd44115a802b99e0c7fce288": {
+  "libelle": "Propositions sans réponse : perdues",
+  "modele": "Move all customers that haven't responded to a proposal for the {natural_language_product_interest} product in {weeks} weeks to lost in the crm"
+ },
+ "966f0d5988cc4b2f8cd2cb3e5302349ac5a0e40e04d2ab4a46a617f8c19d6304": {
+  "libelle": "Retard : courriel, sinon félicitations",
+  "modele": "If {name} has any overdue tasks, send them an email titled 'Overdue tasks' saying 'You have a few overdue tasks - can you update me on them?'. Otherwise email them with 'Nice work keeping on top of your tasks this sprint!' titled 'Good work this sprint'"
+ },
+ "97fbe1275769d10db71561cbf1d9c969b2c00e94f819c9f9bdd943cf3d687f35": {
+  "libelle": "Seuil : tâche + réunion, sinon courriel",
+  "modele": "If {natural_language_metric} was {more_or_less} than {threshold} at any time since {natural_language_date} make a backlog task 'Improve {natural_language_metric}' for {name} on the front-end board with a deadline of next Friday and schedule a half-hour meeting called 'Discuss {natural_language_metric}' for us at the first time I can do tomorrow otherwise send them an email titled 'Recent {natural_language_metric}' saying 'I noticed {natural_language_metric} has been stable, nice work!''"
+ },
+ "9b4f1c80aa23a49fe0b23e0dcd03c12985fad204eedbe4d1a828dfd5a063e361": {
+  "libelle": "Renommer la prochaine réunion",
+  "modele": "Rename the next {event_name} meeting to {new_event_name}"
+ },
+ "a24e15d51fd410ff4924abcf6560768df166d0b1e11295efa6b43f8f67a85edc": {
+  "libelle": "Supprimer un client",
+  "modele": "Delete {current_customer_name} from the crm"
+ },
+ "aa0cf25c32c4b31acee7b1fb54965bf90ad9bcdb37c72c14a425d691ae17e2f3": {
+  "libelle": "Ajouter un prospect",
+  "modele": "Add {new_customer_name} as a new lead in the crm and assign them to {assigned_to_first_name}"
+ },
+ "b22a0218513c217ded226131dd79211741f365dc7d87a1441d8eecea9bfcd1b1": {
+  "libelle": "Relancer si aucune réunion prévue",
+  "modele": "If I don't have any meetings scheduled with {name} in the next {days} days, send them an email titled 'Catch up soon?' saying 'We have not caught up in a while - can you send some availability over next week?'"
+ },
+ "b5cbaea2337373a62cbeb4a04e06944f607f4e84b6c32da3999d54379ef57e4c": {
+  "libelle": "Deux diagrammes en barres",
+  "modele": "Make bar charts showing {natural_language_metric} and {natural_language_metric_2} since {date_min}"
+ },
+ "bf97a5a32ad55159bd4a0c861522b4e6226dd3faec283da90907647b993a9f67": {
+  "libelle": "Transférer les courriels de la semaine",
+  "modele": "Forward all the emails from {name} last week about '{subject}' to {recipient_name}"
+ },
+ "c89d3fafcd30644ff4d2df0c192c6646a053883cce4abda67bd2ff19b4fd4181": {
+  "libelle": "Distribution d'un indicateur",
+  "modele": "Plot the distribution of {natural_language_metric} on {natural_language_date}"
+ },
+ "ca214640a28e3994b3275b4f6fa56c2f5a8a8c654e3e9be3da141054f28a489e": {
+  "libelle": "Client sans échange récent : réunion",
+  "modele": "If we haven't spoke to {current_customer_name} in the past fortnight book a 30-minute meeting with whoever is assigned to them called 'Update on {current_customer_name}' at the first time I'm free tomorrow"
+ },
+ "de15fa7cdaced6168867af493a7ec7cd6d48083303ffcc1a45496ff440e0a805": {
+  "libelle": "Envoyer un courriel dicté",
+  "modele": "Send an email to {name} saying '{body}' and title it '{subject}'"
+ },
+ "e0791c2da8f3b2e4505149e4db5b10ec3fae5684e20944fd4a7c37bfc4872b3b": {
+  "libelle": "Réaffecter des clients par produit et étape",
+  "modele": "Give {new_assigned_to_first_name} all of {assigned_to_first_name}'s customers that are interested in {natural_language_product_interest} and are either qualified or in proposal in the crm"
+ },
+ "e090af7bf87f0ba0ea4e1ea18e7291ab140252c0529006596df86c93c50a597f": {
+  "libelle": "Répondre au dernier courriel de X",
+  "modele": "Reply to the latest email from {sender_name} with 'Got it, thank you!'"
+ },
+ "e09b4434ea76b21382a3fef32ba20963730e126fbb217cd059ef661694004bc8": {
+  "libelle": "Annuler la prochaine réunion « X »",
+  "modele": "Cancel the next {event_name} meeting"
+ },
+ "e4efe59ae7e2bb3ef5909f0660f1e5b9a316b44cd18cfcb4b5a78b7ddb54dd72": {
+  "libelle": "Croissance : tâche",
+  "modele": "Check the percent growth of {natural_language_metric} since {day_of_week} and if was more than {natural_language_metric_2} make a backlog task called 'Improve {natural_language_metric_2}' for {name} on the front-end board with a deadline of next Friday"
+ },
+ "f051f7eb4889c4198c86c2efae308c641578f28583a74f1cca11f30b8bf6f0ba": {
+  "libelle": "Croissance : tâche + réunion",
+  "modele": "Check the percent growth of {natural_language_metric} since {day_of_week} and if was more than {natural_language_metric_2} make a backlog task called 'Improve {natural_language_metric_2}' for {name} on the front-end board with a deadline of next Friday. Also schedule a half-hour meeting called 'Discuss {natural_language_metric}' with them at the first time I can do tomorrow"
+ },
+ "f1b97415669d7752ed0dcc0c77efb756b60723d9adedf8a4b4b6bbaeef9b849f": {
+  "libelle": "Seuil : courriel",
+  "modele": "If {natural_language_metric} was {more_or_less} than {threshold} at any time since {natural_language_date} send an email to {sender} titled 'Update on {natural_language_metric}' saying 'I noticed {natural_language_metric} was {more_or_less} than {threshold} - can you update me?'"
+ },
+ "f694bd86a2750c82eb11317ebbbe7282db64a7bc5e1beeda63e33a8795e680a3": {
+  "libelle": "Créer un événement",
+  "modele": "Create a {duration} event called {event_name} on {natural_language_date} at {natural_language_time} with {name}"
+ },
+ "fcc22e2d48c87473d22359ecd72c1b275bb54017a82dd4f7aba5840c8ad8645b": {
+  "libelle": "Seuil : tâche, sinon courriel",
+  "modele": "If {natural_language_metric} was {more_or_less} than {threshold} at any time since {natural_language_date} make a backlog task 'Improve {natural_language_metric}' for {name} on the front-end board with a deadline of next Friday otherwise send them an email titled 'Recent {natural_language_metric}' saying 'I noticed {natural_language_metric} has been stable, nice work!' "
+ },
+ "fee49994266a0962f452540031661a4f36d2f77240d07225a36c9909674c14a5": {
+  "libelle": "Réaffecter la tâche la plus urgente",
+  "modele": "Take {name_1}'s most urgent task and reassign it to {name_2}."
+ }
+}

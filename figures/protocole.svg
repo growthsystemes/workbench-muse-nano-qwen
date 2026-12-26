@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="Comment le banc fonctionne" font-family="system-ui, -apple-system, 'Segoe UI', 'Liberation Sans', Arial, sans-serif"><rect width="1000" height="560" rx="10" fill="#ffffff"/>
+<text x="28.0" y="38.0" font-size="21" fill="#191919" text-anchor="start" font-weight="650">Comment le banc fonctionne</text>
+<text x="28.0" y="62.0" font-size="14" fill="#666666" text-anchor="start" font-weight="400">Un agent seul traite chaque demande dans un bureau simulé, remis à zéro à chaque essai.</text>
+<rect x="28.0" y="110.0" width="206.0" height="128.0" rx="8" fill="#f6f6f6" stroke="#c2c2c2"/>
+<text x="46.0" y="138.0" font-size="15" fill="#191919" text-anchor="start" font-weight="650">530 demandes</text>
+<text x="46.0" y="160.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">53 gabarits × 10 variantes</text>
+<text x="46.0" y="179.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">93 où il ne faut rien écrire</text>
+<text x="46.0" y="198.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">même ordre pour tous</text>
+<rect x="28.0" y="262.0" width="206.0" height="128.0" rx="8" fill="#f6f6f6" stroke="#c2c2c2"/>
+<text x="46.0" y="290.0" font-size="15" fill="#191919" text-anchor="start" font-weight="650">3 modèles × 2 modes</text>
+<text x="46.0" y="312.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Muse et Nano : léger, fort</text>
+<text x="46.0" y="331.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Qwen : sans, avec</text>
+<text x="46.0" y="350.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">raisonnement</text>
+<rect x="290.0" y="96.0" width="420.0" height="310.0" rx="12" fill="#ffffff" stroke="#c2c2c2"/>
+<text x="310.0" y="124.0" font-size="13" fill="#666666" text-anchor="start" font-weight="600">Un essai · 20 tours au plus</text>
+<rect x="304.0" y="142.0" width="158.0" height="108.0" rx="8" fill="#f6f6f6" stroke="#c2c2c2"/>
+<text x="322.0" y="170.0" font-size="15" fill="#191919" text-anchor="start" font-weight="650">Modèle</text>
+<text x="322.0" y="192.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">lit la demande,</text>
+<text x="322.0" y="211.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">choisit une action</text>
+<rect x="538.0" y="142.0" width="158.0" height="108.0" rx="8" fill="#f6f6f6" stroke="#c2c2c2"/>
+<text x="556.0" y="170.0" font-size="15" fill="#191919" text-anchor="start" font-weight="650">Outils</text>
+<text x="556.0" y="192.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">26 fonctions :</text>
+<text x="556.0" y="211.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">lire ou écrire</text>
+<rect x="418.0" y="290.0" width="164.0" height="92.0" rx="8" fill="#f6f6f6" stroke="#c2c2c2"/>
+<text x="436.0" y="318.0" font-size="15" fill="#191919" text-anchor="start" font-weight="650">Bureau simulé</text>
+<text x="436.0" y="340.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">courriels, agenda,</text>
+<text x="436.0" y="359.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">CRM, tâches, trafic</text>
+<path d="M462.0 178.0L536.0 178.0" fill="none" stroke="#666666" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="536.0,178.0 527.9,181.9 527.9,174.1" fill="#666666"/>
+<text x="499.0" y="168.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">appel</text>
+<path d="M538.0 222.0L464.0 222.0" fill="none" stroke="#666666" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="464.0,222.0 472.1,218.1 472.1,225.9" fill="#666666"/>
+<text x="500.0" y="241.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">résultat</text>
+<path d="M620.0 250.0L620.0 334.0L584.0 334.0" fill="none" stroke="#666666" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="584.0,334.0 592.1,330.1 592.1,337.9" fill="#666666"/>
+<rect x="766.0" y="110.0" width="206.0" height="128.0" rx="8" fill="#f6f6f6" stroke="#c2c2c2"/>
+<text x="784.0" y="138.0" font-size="15" fill="#191919" text-anchor="start" font-weight="650">Juge</text>
+<text x="784.0" y="160.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">compare l’état final</text>
+<text x="784.0" y="179.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">à l’état attendu, puis exige</text>
+<text x="784.0" y="198.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">une réponse de clôture</text>
+<rect x="766.0" y="262.0" width="206.0" height="128.0" rx="8" fill="#f6f6f6" stroke="#c2c2c2"/>
+<text x="784.0" y="290.0" font-size="15" fill="#191919" text-anchor="start" font-weight="650">Un essai publié</text>
+<text x="784.0" y="312.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">réussite, outils appelés,</text>
+<text x="784.0" y="331.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">durée, tokens, écritures</text>
+<text x="784.0" y="350.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">en trop</text>
+<path d="M234.0 174.0L288.0 174.0" fill="none" stroke="#666666" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="288.0,174.0 279.9,177.9 279.9,170.1" fill="#666666"/>
+<path d="M234.0 326.0L288.0 326.0" fill="none" stroke="#666666" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="288.0,326.0 279.9,329.9 279.9,322.1" fill="#666666"/>
+<path d="M710.0 174.0L764.0 174.0" fill="none" stroke="#666666" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="764.0,174.0 755.9,177.9 755.9,170.1" fill="#666666"/>
+<path d="M869.0 238.0L869.0 260.0" fill="none" stroke="#666666" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="869.0,260.0 865.1,251.9 872.9,251.9" fill="#666666"/>
+<rect x="28.0" y="436.0" width="944.0" height="92.0" rx="8" fill="#f6f6f6" stroke="#c2c2c2"/>
+<text x="46.0" y="464.0" font-size="15" fill="#191919" text-anchor="start" font-weight="650">Une seule carte RTX PRO 6000 · deux heures par modèle · 15 essais en parallèle</text>
+<text x="46.0" y="488.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Toutes les 15 secondes : puissance, activité du calcul et de la mémoire, tokens, file d’attente, cache.</text>
+<text x="46.0" y="509.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Les deux modes tournent ensemble : la carte mesure le modèle, pas chaque mode séparément.</text>
+<path d="M394.0 436.0L394.0 252.0" fill="none" stroke="#666666" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="394.0,252.0 397.9,260.1 390.1,260.1" fill="#666666"/>
+</svg>

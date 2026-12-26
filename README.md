@@ -6,7 +6,17 @@ Un agent seul, 530 tâches de bureau simulées (courriels, agenda, CRM, projets,
 
 > **Mise à jour du 26 décembre.** Le premier passage de Qwen utilisait la consigne et les paramètres de Muse. Qwen a été rejoué avec la consigne d'origine du banc et les paramètres de sa fiche officielle. Les tableaux ci-dessous utilisent ce nouveau passage. [Comparaison des deux passages](#qwen--deux-passages)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/protocole-sombre.svg">
+  <img src="figures/protocole.svg" alt="Schéma du banc : 530 demandes, trois modèles en deux modes, un agent avec 26 outils dans un bureau simulé, un juge de l’état final">
+</picture>
+
 ## Résultats
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/compromis-sombre.svg">
+  <img src="figures/compromis.svg" alt="Réussite et durée médiane des six réglages, avec intervalles à 95 %">
+</picture>
 
 Première passe, sur les mêmes 530 tâches :
 
@@ -25,6 +35,15 @@ Une réussite exige l'état final attendu et une réponse de clôture. Une modif
 - **Raisonnement fort.** Aucun gain démontré sur Muse (−1,7 point, de −4,3 à +0,9) ni sur Nano (+1,3 point, de −1,1 à +3,8), pour 8 et 4 fois plus de tokens par réussite. Sur Qwen, le raisonnement apporte 14,3 points (de 8,7 à 20,4).
 - **Échecs silencieux.** 86 à 98 % des échecs se terminent par une réponse finale alors que l'état est faux.
 - **Tâches difficiles.** 8 tâches sur 530 échouent dans les six réglages.
+
+### Dans un temps limité
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/temps-sombre.svg">
+  <img src="figures/temps.svg" alt="Part des tâches réussies selon le temps accordé, par modèle et par mode">
+</picture>
+
+En 20 secondes, Muse léger a réussi 83 % des tâches, Nano léger 49 % et Qwen avec raisonnement 24 %. Pour dépasser 83 %, Qwen avec raisonnement a besoin de deux à cinq minutes.
 
 ### Par domaine
 
@@ -52,22 +71,37 @@ Muse et Qwen ont rejoué toutes les tâches avec une deuxième graine. Nano n'a 
 
 Pour Qwen, les verdicts variables incluent une troisième passe sur 106 tâches.
 
+**Avec les deux graines, l'avance de Muse léger se réduit.** Il réussit 91,7 % des essais, contre 91,0 % pour Muse fort et 90,8 % pour Qwen avec raisonnement. L'écart avec Qwen passe de 2,1 à 0,8 point (IC 95 % de −2,3 à +3,6). Son avantage établi est la vitesse, pas la réussite.
+
 ## Ce que montrent les traces
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/echecs-sombre.svg">
+  <img src="figures/echecs.svg" alt="Nature des échecs par réglage : pas assez agi, action mal exécutée, trop agi">
+</picture>
 
 - **Muse et Nano en font trop, Qwen avec raisonnement pas assez.** Les écritures en trop ou non demandées pèsent 48 à 59 % des échecs de Muse et de Nano, contre 16 % pour Qwen, qui échoue surtout en n'écrivant rien ou pas tout.
 - **Les échecs sont concentrés.** Dans les cinq réglages proches, 5 gabarits sur 53 portent 41 % des échecs.
 - **Certaines références sont discutables.** Dans trois familles de tâches, le code de WorkBench applique une règle absente de la demande. Sans ces 40 tâches, les scores montent d'environ deux points et les conclusions ne changent pas.
 - **Deux signaux d'alerte.** Le quart des essais les plus longs réussit à 73–80 % dans les cinq réglages proches, contre 95–100 % pour le quart le plus court. Quand Muse et un autre modèle produisent les mêmes écritures, Muse réussit à plus de 97 %, contre environ 60 % sinon.
+- **La longueur repère les échecs.** Relire les 20 % d'essais les plus longs trouve 65 % des échecs de Muse léger et 76 % de ceux de Nano fort, contre 45 % pour Qwen avec raisonnement.
 
-[Analyse complète, exemples et recommandations](results/analyse-traces.md)
+[Analyse complète, carte des 53 gabarits et recommandations](results/analyse-traces.md)
 
-## Énergie
+## Énergie et GPU
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/signature-sombre.svg">
+  <img src="figures/signature.svg" alt="Activité du calcul, de la mémoire, puissance et cache par modèle">
+</picture>
 
 Mesures d'une carte RTX PRO 6000 limitée à 450 W, pendant les campagnes.
 
 - **Muse léger offre le meilleur compromis** : environ 0,1 kWh pour 1 000 tâches réussies, avec la meilleure réussite.
 - **Le raisonnement long coûte 4 à 8 fois plus d'énergie.** Seul Qwen y gagne nettement en réussite.
 - **Le plus économe par token n'est pas le plus économe par tâche** : Muse gagne par token, Qwen par tâche réussie, tous modes confondus.
+- **Les modèles ne sollicitent pas la carte de la même façon.** Muse utilise surtout les unités de calcul et reste à la limite de puissance. Nano et Qwen utilisent surtout la mémoire.
+- **Qwen a tourné sans décodage spéculatif**, contrairement aux deux autres. Il produit exactement un token par passe, contre 3,4 pour Muse et 2,2 pour Nano. Sa vitesse mesurée dépend donc aussi de ce réglage du serveur.
 
 [Mesures, estimation par mode et limites](results/energie.md)
 
@@ -110,7 +144,10 @@ En gras, les réglages retenus. C'est surtout la consigne de Muse qui pénalisai
 | [`results/analyse-traces.md`](results/analyse-traces.md) | Analyse des échecs et des traces |
 | [`results/echecs.csv`](results/echecs.csv) | Les 358 échecs de la première passe, classés par catégorie |
 | [`results/energie.md`](results/energie.md) | Énergie et performances du GPU |
-| [`data/gpu/`](data/gpu) | Relevés du GPU toutes les 15 secondes |
+| [`data/gpu/`](data/gpu) | Relevés du GPU toutes les 15 secondes, et compteurs du serveur dans `serveur.json` |
+| [`data/gabarits.json`](data/gabarits.json) | Texte et libellé court des 53 gabarits |
+| [`results/complements.json`](results/complements.json) | Deux graines, temps limité, relecture, serveur et GPU |
+| [`figures/`](figures) | Les figures, en versions claire et sombre |
 | [`results/analysis.json`](results/analysis.json) | Résultats agrégés |
 | [`results/rapport.html`](results/rapport.html) | Rapport interactif par tâche, à télécharger puis ouvrir dans un navigateur |
 | [`results/qwen-passage-1/`](results/qwen-passage-1/tableaux.md) | Comparaison d'origine, avec le premier passage de Qwen |
@@ -119,7 +156,8 @@ En gras, les réglages retenus. C'est surtout la consigne de Muse qui pénalisai
 Pour recalculer les chiffres depuis les essais (Python 3.10 ou plus, sans dépendance) :
 
 ```bash
-python3 scripts/verify.py
+python3 scripts/verify.py     # vérifie les chiffres et les figures
+python3 scripts/figures.py    # redessine les figures
 ```
 
 ### Colonnes principales de `trials.csv`

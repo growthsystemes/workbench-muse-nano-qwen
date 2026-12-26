@@ -15,6 +15,11 @@ Toute cette analyse a été faite après lecture des résultats. Elle est explor
 
 ## Comment chaque modèle échoue
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/echecs-sombre.svg">
+  <img src="../figures/echecs.svg" alt="Nature des échecs par réglage">
+</picture>
+
 Campagne de référence, 358 échecs. Le détail par tâche est dans [`echecs.csv`](echecs.csv).
 
 | Catégorie | Muse léger | Muse fort | Nano léger | Nano fort | Qwen avec | Qwen sans |
@@ -41,6 +46,11 @@ Campagne de référence, 358 échecs. Le détail par tâche est dans [`echecs.cs
 | Six ou plus (16) | 12/16 | 11/16 | 11/16 | 12/16 | 8/16 | **0/16** |
 
 ## Des échecs concentrés
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/gabarits-sombre.svg">
+  <img src="../figures/gabarits.svg" alt="Réussites sur 10 variantes pour chacun des 53 gabarits et des six réglages">
+</picture>
 
 - Dans les cinq réglages proches (tous sauf Qwen sans raisonnement), **5 gabarits sur 53 portent 41 % des 231 échecs**, et 10 en portent 65 %. 15 gabarits n'ont aucun échec.
 - Dans les traces complètes de ces cinq réglages, 366 échecs se terminent par une réponse. Dans **148 cas (40 %)**, au moins deux modèles différents ont abouti exactement au même résultat faux sur la même tâche : mêmes écritures, ou même absence d'écriture.
@@ -115,6 +125,36 @@ Réussite dans la campagne de référence, des essais les plus courts aux plus l
 
 Un essai inhabituellement long est un signal de doute. Avec Nano fort, 10 % des essais consomment 51 % des tokens.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/relecture-sombre.svg">
+  <img src="../figures/relecture.svg" alt="Part des échecs trouvés selon la part d’essais relus, des plus longs aux plus courts">
+</picture>
+
+**Ce signal ne vient pas seulement de la difficulté de la tâche.** Certaines tâches réussissent avec une graine et échouent avec l'autre. On peut alors comparer deux essais du même réglage sur la même demande :
+
+| Réglage | Tâches aux verdicts opposés | L'essai raté est le plus long |
+|---|---:|---:|
+| Muse léger | 26 | 21 |
+| Muse fort | 33 | 28 |
+| Nano léger | 13 | 10 |
+| Nano fort | 10 | 9 |
+| Qwen avec raisonnement | 27 | 13 |
+| Qwen sans raisonnement | 96 | 31 |
+
+Pour Muse et Nano, l'essai raté est le plus long dans 68 cas sur 82. Pour Qwen avec raisonnement, c'est une fois sur deux. Sans raisonnement, l'essai raté est plutôt le plus court, ce qui correspond à ses arrêts prématurés. **Une alerte fondée sur la longueur convient donc à Muse et à Nano, pas à Qwen.**
+
+### La confiance du modèle
+
+Les traces complètes contiennent la probabilité que le modèle attribue à ses propres tokens. Le tableau indique la capacité de chaque signal à distinguer un échec d'une réussite : 0,5 vaut le hasard, 1 une séparation parfaite.
+
+| Signal | Muse léger | Nano léger | Nano fort | Qwen avec |
+|---|---:|---:|---:|---:|
+| Nombre de tokens générés | 0,84 | 0,91 | 0,95 | 0,71 |
+| Nombre de tokens de raisonnement peu probables | 0,85 | 0,90 | 0,94 | 0,71 |
+| Probabilité moyenne du raisonnement | 0,71 | 0,46 | 0,45 | 0,65 |
+
+Le nombre de tokens peu probables fait jeu égal avec la longueur, car il augmente avec elle. La probabilité moyenne fait moins bien partout. **Compter les tokens suffit** : conserver les probabilités n'apporte rien ici.
+
 ### L'accord entre deux modèles
 
 Dans les traces complètes, on compare les écritures exactes de deux modèles sur la même tâche et la même graine :
@@ -133,12 +173,32 @@ Un second modèle repère plus d'erreurs qu'une seconde exécution du même mod�
 
 Dans les traces complètes, le raisonnement évoque parfois le correcteur ou la réponse attendue. Pour Nano léger, c'est le cas de 21 % des essais, qui réussissent à 70 % contre 98 % pour les autres. Pour Qwen avec raisonnement, 19 % des essais, à 77 % contre 95 %. Pour Muse léger, 3 % des essais, à 46 % contre 94 %. Le modèle sait souvent que la demande est ambiguë, mais il tranche sans le dire.
 
+## Le format des appels
+
+Le banc demande au modèle d'écrire ses appels d'outils en texte, sous la forme `CALL: {…}`. Muse et Nano s'y tiennent presque toujours : 6 essais sur 3 564 contiennent une erreur de format. Qwen en commet dans 154 essais sur 2 644.
+
+- **Une cause identifiée.** Le serveur a reconnu 56 réponses de Qwen comme des appels dans son format natif, que le banc ne lit pas. Dans les traces complètes, le raisonnement annonce alors un appel et la réponse arrive vide.
+- **Peu d'effet avec raisonnement.** 89 des 96 essais concernés réussissent quand même.
+- **Un effet possible sans raisonnement.** 23 des 58 essais concernés réussissent. Même si les 35 autres avaient tous réussi, Qwen sans raisonnement gagnerait moins de 3 points : le format n'explique pas son retard.
+
+Un banc utilisant les appels natifs serait plus proche de l'usage réel de Qwen. Il n'a pas été testé.
+
+## Le déroulement des essais
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/couloirs-sombre.svg">
+  <img src="../figures/couloirs.svg" alt="Les essais des dix premières minutes sur les 15 places, pour chaque modèle">
+</picture>
+
+Les essais en raisonnement fort occupent l'essentiel des places. Les essais légers se glissent entre eux, et leur durée dépend donc aussi de cette charge.
+
 ## Ce que cela implique pour un agent réel
 
 1. **Définir les mots métier dans la consigne** : « urgent », « en cours », « mercredi ». C'est là que les trois modèles se trompent ensemble.
 2. **Faire confirmer avant d'agir** quand le modèle s'écarte de la demande, par exemple s'il change une heure imposée.
 3. **Contrôler les écritures en série.** Au-delà de cinq écritures, aucun réglage ne dépasse 12 réussites sur 16.
 4. **Comparer deux modèles différents** pour les actions sensibles, et faire relire les désaccords.
-5. **Choisir selon le risque** : Muse léger pour la vitesse, Qwen avec raisonnement quand une action en trop coûte plus cher qu'une action oubliée.
+5. **Relire d'abord les essais les plus longs** avec Muse et Nano.
+6. **Choisir selon le risque** : Muse léger pour la vitesse, Qwen avec raisonnement quand une action en trop coûte plus cher qu'une action oubliée.
 
 Ces recommandations découlent des observations. Leur effet n'a pas été mesuré.

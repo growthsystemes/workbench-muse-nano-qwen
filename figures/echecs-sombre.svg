@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" role="img" aria-label="Muse et Nano en font trop, Qwen n’en fait pas assez" font-family="system-ui, -apple-system, 'Segoe UI', 'Liberation Sans', Arial, sans-serif"><rect width="1000" height="430" rx="10" fill="#191919"/>
+<text x="28.0" y="38.0" font-size="21" fill="#efefef" text-anchor="start" font-weight="650">Muse et Nano en font trop, Qwen n’en fait pas assez</text>
+<text x="28.0" y="62.0" font-size="14" fill="#9c9c9c" text-anchor="start" font-weight="400">Nombre d’échecs sur 530 tâches, selon leur nature.</text>
+<text x="28.0" y="138.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Muse léger</text>
+<text x="238.0" y="138.0" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">40 échecs</text>
+<rect x="593.2" y="122.0" width="28.8" height="22.0" rx="4" fill="#338ced"/>
+<rect x="624.0" y="122.0" width="32.0" height="22.0" rx="4" fill="#5a5a5a"/>
+<rect x="658.0" y="122.0" width="60.8" height="22.0" rx="4" fill="#dc3c3d"/>
+<text x="640.0" y="138.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">10</text>
+<text x="586.2" y="138.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="600">9</text>
+<text x="725.8" y="138.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">19</text>
+<text x="28.0" y="182.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Muse fort</text>
+<text x="238.0" y="182.0" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">49 échecs</text>
+<rect x="585.2" y="166.0" width="28.8" height="22.0" rx="4" fill="#338ced"/>
+<rect x="616.0" y="166.0" width="48.0" height="22.0" rx="4" fill="#5a5a5a"/>
+<rect x="666.0" y="166.0" width="76.8" height="22.0" rx="4" fill="#dc3c3d"/>
+<text x="640.0" y="182.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">15</text>
+<text x="578.2" y="182.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="600">9</text>
+<text x="749.8" y="182.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">24</text>
+<text x="28.0" y="226.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Nano léger</text>
+<text x="238.0" y="226.0" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">49 échecs</text>
+<rect x="596.4" y="210.0" width="25.6" height="22.0" rx="4" fill="#338ced"/>
+<rect x="624.0" y="210.0" width="32.0" height="22.0" rx="4" fill="#5a5a5a"/>
+<rect x="658.0" y="210.0" width="92.8" height="22.0" rx="4" fill="#dc3c3d"/>
+<text x="640.0" y="226.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">10</text>
+<text x="589.4" y="226.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="600">8</text>
+<text x="757.8" y="226.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">29</text>
+<text x="28.0" y="270.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Nano fort</text>
+<text x="238.0" y="270.0" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">42 échecs</text>
+<rect x="607.6" y="254.0" width="12.8" height="22.0" rx="4" fill="#338ced"/>
+<rect x="622.4" y="254.0" width="35.2" height="22.0" rx="4" fill="#5a5a5a"/>
+<rect x="659.6" y="254.0" width="67.2" height="22.0" rx="4" fill="#dc3c3d"/>
+<text x="640.0" y="270.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">11</text>
+<text x="600.6" y="270.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="600">4</text>
+<text x="733.8" y="270.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">21</text>
+<text x="28.0" y="314.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Qwen sans raisonnement</text>
+<text x="238.0" y="314.0" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">127 échecs</text>
+<rect x="346.8" y="298.0" width="249.6" height="22.0" rx="4" fill="#338ced"/>
+<rect x="598.4" y="298.0" width="83.2" height="22.0" rx="4" fill="#5a5a5a"/>
+<rect x="683.6" y="298.0" width="60.8" height="22.0" rx="4" fill="#dc3c3d"/>
+<text x="640.0" y="314.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">26</text>
+<text x="339.8" y="314.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="600">78</text>
+<text x="751.4" y="314.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">19</text>
+<text x="28.0" y="358.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Qwen avec raisonnement</text>
+<text x="238.0" y="358.0" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">51 échecs</text>
+<rect x="534.0" y="342.0" width="80.0" height="22.0" rx="4" fill="#338ced"/>
+<rect x="616.0" y="342.0" width="48.0" height="22.0" rx="4" fill="#5a5a5a"/>
+<rect x="666.0" y="342.0" width="25.6" height="22.0" rx="4" fill="#dc3c3d"/>
+<text x="640.0" y="358.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">15</text>
+<text x="527.0" y="358.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="600">25</text>
+<text x="698.6" y="358.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">8</text>
+<rect x="400.0" y="85.0" width="12.0" height="12.0" rx="3" fill="#338ced"/>
+<text x="418.0" y="96.0" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">Pas assez agi</text>
+<rect x="560.0" y="85.0" width="12.0" height="12.0" rx="3" fill="#5a5a5a"/>
+<text x="578.0" y="96.0" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">Action mal exécutée</text>
+<rect x="760.0" y="85.0" width="12.0" height="12.0" rx="3" fill="#dc3c3d"/>
+<text x="778.0" y="96.0" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">Trop agi</text>
+<text x="28.0" y="400.0" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">Hors barres : 18 échecs sans réponse finale. Détail par tâche dans results/echecs.csv.</text>
+</svg>

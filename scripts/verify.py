@@ -55,4 +55,12 @@ print(f'\n{len(failed)} échecs classés')
 import energie
 assert energie.compute() == json.loads((ROOT/'results/energie.json').read_text())
 print('Énergie recalculée')
+import complements, figures
+assert complements.compute() == json.loads((ROOT/'results/complements.json').read_text())
+print('Compléments recalculés')
+d = figures.data()
+for f in figures.FIGURES:
+    for suffix, colors in figures.THEMES.items():
+        assert (ROOT/f'figures/{f.__name__.replace("_", "-")}{suffix}.svg').read_text() == f(d, colors).out(), f.__name__
+print(f'{len(figures.FIGURES)} figures conformes aux données')
 print('Tous les contrôles passent.')

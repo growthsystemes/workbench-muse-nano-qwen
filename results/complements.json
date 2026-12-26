@@ -1,0 +1,330 @@
+{
+ "reglages": {
+  "muse light": {
+   "reussite_ic95": [
+    92.45,
+    88.87,
+    95.47
+   ],
+   "reussite_en_moins_de_s": {
+    "5": 7.9,
+    "10": 50.0,
+    "20": 83.4,
+    "30": 88.1,
+    "60": 91.9,
+    "120": 92.5,
+    "300": 92.5,
+    "600": 92.5
+   },
+   "auc_tokens": 0.841,
+   "echecs_trouves_en_relisant_pct": {
+    "10": 32.5,
+    "20": 65.0,
+    "30": 80.0
+   },
+   "meme_tache_verdicts_opposes": 26,
+   "echec_plus_long_que_reussite": 21,
+   "part_tokens_10pct_plus_longs": 31.5,
+   "essais_avec_erreur_de_format": 2,
+   "dont_reussis": 2,
+   "essais": 1120
+  },
+  "muse high": {
+   "reussite_ic95": [
+    90.75,
+    86.79,
+    94.34
+   ],
+   "reussite_en_moins_de_s": {
+    "5": 0.0,
+    "10": 0.4,
+    "20": 14.2,
+    "30": 30.2,
+    "60": 56.0,
+    "120": 74.5,
+    "300": 87.5,
+    "600": 90.4
+   },
+   "auc_tokens": 0.772,
+   "echecs_trouves_en_relisant_pct": {
+    "10": 26.5,
+    "20": 44.9,
+    "30": 63.3
+   },
+   "meme_tache_verdicts_opposes": 33,
+   "echec_plus_long_que_reussite": 28,
+   "part_tokens_10pct_plus_longs": 35.4,
+   "essais_avec_erreur_de_format": 1,
+   "dont_reussis": 1,
+   "essais": 1117
+  },
+  "nano light": {
+   "reussite_ic95": [
+    90.75,
+    87.17,
+    94.15
+   ],
+   "reussite_en_moins_de_s": {
+    "5": 0.0,
+    "10": 10.4,
+    "20": 49.4,
+    "30": 67.0,
+    "60": 84.0,
+    "120": 88.7,
+    "300": 90.6,
+    "600": 90.6
+   },
+   "auc_tokens": 0.835,
+   "echecs_trouves_en_relisant_pct": {
+    "10": 36.7,
+    "20": 67.3,
+    "30": 73.5
+   },
+   "meme_tache_verdicts_opposes": 13,
+   "echec_plus_long_que_reussite": 10,
+   "part_tokens_10pct_plus_longs": 42.7,
+   "essais_avec_erreur_de_format": 2,
+   "dont_reussis": 0,
+   "essais": 667
+  },
+  "nano high": {
+   "reussite_ic95": [
+    92.08,
+    88.49,
+    95.09
+   ],
+   "reussite_en_moins_de_s": {
+    "5": 0.0,
+    "10": 0.0,
+    "20": 7.0,
+    "30": 21.9,
+    "60": 51.9,
+    "120": 73.2,
+    "300": 86.2,
+    "600": 90.2
+   },
+   "auc_tokens": 0.891,
+   "echecs_trouves_en_relisant_pct": {
+    "10": 47.6,
+    "20": 76.2,
+    "30": 85.7
+   },
+   "meme_tache_verdicts_opposes": 10,
+   "echec_plus_long_que_reussite": 9,
+   "part_tokens_10pct_plus_longs": 51.1,
+   "essais_avec_erreur_de_format": 1,
+   "dont_reussis": 0,
+   "essais": 660
+  },
+  "qwen light": {
+   "reussite_ic95": [
+    76.04,
+    70.38,
+    81.51
+   ],
+   "reussite_en_moins_de_s": {
+    "5": 7.9,
+    "10": 48.1,
+    "20": 69.6,
+    "30": 74.2,
+    "60": 76.0,
+    "120": 76.0,
+    "300": 76.0,
+    "600": 76.0
+   },
+   "auc_tokens": 0.664,
+   "echecs_trouves_en_relisant_pct": {
+    "10": 16.5,
+    "20": 37.0,
+    "30": 48.8
+   },
+   "meme_tache_verdicts_opposes": 96,
+   "echec_plus_long_que_reussite": 31,
+   "part_tokens_10pct_plus_longs": 30.2,
+   "essais_avec_erreur_de_format": 58,
+   "dont_reussis": 23,
+   "essais": 1324
+  },
+  "qwen high": {
+   "reussite_ic95": [
+    90.38,
+    86.23,
+    94.34
+   ],
+   "reussite_en_moins_de_s": {
+    "5": 0.0,
+    "10": 3.0,
+    "20": 23.8,
+    "30": 40.9,
+    "60": 67.0,
+    "120": 79.6,
+    "300": 89.1,
+    "600": 90.4
+   },
+   "auc_tokens": 0.689,
+   "echecs_trouves_en_relisant_pct": {
+    "10": 25.5,
+    "20": 45.1,
+    "30": 56.9
+   },
+   "meme_tache_verdicts_opposes": 27,
+   "echec_plus_long_que_reussite": 13,
+   "part_tokens_10pct_plus_longs": 44.5,
+   "essais_avec_erreur_de_format": 96,
+   "dont_reussis": 89,
+   "essais": 1320
+  }
+ },
+ "deux_graines": {
+  "muse light": 91.7,
+  "muse high": 91.04,
+  "qwen light": 75.09,
+  "qwen high": 90.85,
+  "muse light - muse high": [
+   0.66,
+   -1.6,
+   3.21
+  ],
+  "muse light - qwen high": [
+   0.85,
+   -2.26,
+   3.58
+  ],
+  "muse high - qwen high": [
+   0.19,
+   -2.45,
+   2.64
+  ],
+  "qwen high - qwen light": [
+   15.75,
+   9.53,
+   21.6
+  ]
+ },
+ "serveur": {
+  "muse": {
+   "generation_pct": 88.6,
+   "lecture_pct": 2.8,
+   "attente_pct": 0.03,
+   "autre_pct": 8.6,
+   "ms_par_passe": 49.2,
+   "tokens_par_passe": 3.36,
+   "ms_par_token": 14.7,
+   "acceptation_pct": [
+    70.4,
+    49.4,
+    35.9,
+    27.2,
+    21.0,
+    17.3,
+    14.5,
+    6.6,
+    5.3,
+    4.4,
+    3.6,
+    3.1,
+    2.7,
+    2.3,
+    2.0
+   ],
+   "propositions_perdues_pct": 66.6,
+   "tokens_lus_hors_cache_millions": 20.6
+  },
+  "nano": {
+   "generation_pct": 91.8,
+   "lecture_pct": 3.0,
+   "attente_pct": 0.16,
+   "autre_pct": 5.1,
+   "ms_par_passe": 43.8,
+   "tokens_par_passe": 2.2,
+   "ms_par_token": 19.9,
+   "acceptation_pct": [
+    62.9,
+    37.0,
+    20.6
+   ],
+   "propositions_perdues_pct": 59.8,
+   "tokens_lus_hors_cache_millions": 15.3
+  },
+  "qwen": {
+   "generation_pct": 89.9,
+   "lecture_pct": 2.6,
+   "attente_pct": 0.04,
+   "autre_pct": 7.4,
+   "ms_par_passe": 21.9,
+   "tokens_par_passe": 1.0,
+   "ms_par_token": 21.9,
+   "acceptation_pct": null,
+   "propositions_perdues_pct": null,
+   "tokens_lus_hors_cache_millions": 36.8
+  }
+ },
+ "gpu": {
+  "muse": {
+   "puissance_w": {
+    "moyenne": 448.2,
+    "max": 454.4
+   },
+   "calcul_matriciel_pct": {
+    "moyenne": 53.3,
+    "max": 59.3
+   },
+   "memoire_active_pct": {
+    "moyenne": 33.7,
+    "max": 56.4
+   },
+   "moteur_actif_pct": {
+    "moyenne": 99.5,
+    "max": 100.0
+   },
+   "cache_kv_pct": {
+    "moyenne": 7.0,
+    "max": 8.5
+   }
+  },
+  "nano": {
+   "puissance_w": {
+    "moyenne": 381.6,
+    "max": 448.0
+   },
+   "calcul_matriciel_pct": {
+    "moyenne": 12.0,
+    "max": 19.6
+   },
+   "memoire_active_pct": {
+    "moyenne": 62.3,
+    "max": 66.8
+   },
+   "moteur_actif_pct": {
+    "moyenne": 93.4,
+    "max": 98.6
+   },
+   "cache_kv_pct": {
+    "moyenne": 11.1,
+    "max": 13.1
+   }
+  },
+  "qwen": {
+   "puissance_w": {
+    "moyenne": 366.8,
+    "max": 456.5
+   },
+   "calcul_matriciel_pct": {
+    "moyenne": 18.3,
+    "max": 22.1
+   },
+   "memoire_active_pct": {
+    "moyenne": 61.0,
+    "max": 66.3
+   },
+   "moteur_actif_pct": {
+    "moyenne": 92.1,
+    "max": 97.5
+   },
+   "cache_kv_pct": {
+    "moyenne": 5.5,
+    "max": 6.9
+   }
+  }
+ }
+}
