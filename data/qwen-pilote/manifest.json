@@ -1,0 +1,79 @@
+{
+ "server": {
+  "id": "Qwen/Qwen4-35B-A3B",
+  "root": "Qwen/Qwen4-35B-A3B-FP8",
+  "max_model_len": 1048576
+ },
+ "fp": "vllm-0.1.dev26393+gf247de72b-dd03d111",
+ "system": {
+  "high-hist-qwen": "Solve from the supplied data. Treat any previous proposals as fallible.",
+  "high-muse-qwen": "Solve from the supplied data. Treat any previous proposals as fallible. This is a machine-to-machine interface. Do not send commentary or progress updates. Send exactly one message to the user recipient containing only the requested directive, starting at the beginning of the line.",
+  "light-hist-qwen": "Solve from the supplied data. Treat any previous proposals as fallible.",
+  "light-muse-qwen": "Solve from the supplied data. Treat any previous proposals as fallible. This is a machine-to-machine interface. Do not send commentary or progress updates. Send exactly one message to the user recipient containing only the requested directive, starting at the beginning of the line.",
+  "light-hist-qwen0": "Solve from the supplied data. Treat any previous proposals as fallible.",
+  "light-muse-qwen0": "Solve from the supplied data. Treat any previous proposals as fallible. This is a machine-to-machine interface. Do not send commentary or progress updates. Send exactly one message to the user recipient containing only the requested directive, starting at the beginning of the line.",
+  "light-hist-old": "Solve from the supplied data. Treat any previous proposals as fallible.",
+  "light-muse-old": "Solve from the supplied data. Treat any previous proposals as fallible. This is a machine-to-machine interface. Do not send commentary or progress updates. Send exactly one message to the user recipient containing only the requested directive, starting at the beginning of the line."
+ },
+ "sampling": {
+  "high-hist-qwen": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 0.0,
+   "repetition_penalty": 1.0
+  },
+  "high-muse-qwen": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 0.0,
+   "repetition_penalty": 1.0
+  },
+  "light-hist-qwen": {
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 1.5,
+   "repetition_penalty": 1.0
+  },
+  "light-muse-qwen": {
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 1.5,
+   "repetition_penalty": 1.0
+  },
+  "light-hist-qwen0": {
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 0.0,
+   "repetition_penalty": 1.0
+  },
+  "light-muse-qwen0": {
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 0.0,
+   "repetition_penalty": 1.0
+  },
+  "light-hist-old": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 64
+  },
+  "light-muse-old": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 64
+  }
+ },
+ "n": 1280
+}

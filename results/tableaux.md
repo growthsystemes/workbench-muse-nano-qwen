@@ -10,8 +10,8 @@ Durée du programme de mesure de 117,0 minutes. Essais inachevés à la clôture
 
 Variante Qwen évaluée · `Qwen/Qwen4-35B-A3B-FP8`
 
-**Qwen 4** · début le 25/12/2026 à 17 h 29 à Paris · 3446 essais terminés · 0 erreurs techniques.
-Durée du programme de mesure de 117,0 minutes. Essais inachevés à la clôture&nbsp;: 1.
+**Qwen 4** · début le 26/12/2026 à 07 h 28 à Paris · 2644 essais terminés · 0 erreurs techniques.
+Durée du programme de mesure de 117,0 minutes. Essais inachevés à la clôture&nbsp;: 3.
 
 Le profil fort sert de référence. Le profil léger mesure le compromis entre durée et réussite. Les deux utilisent les mêmes demandes dans un espace synthétique remis à zéro.
 
@@ -25,8 +25,8 @@ Les 530 tâches de la première graine retenues couvrent les 53 gabarits. Les r�
 | Muse Glimmer 1.5 | Léger | 490/530 (92,5 %) | 38 | 27 | 0 |
 | NemoChonk Nano | Fort | 488/530 (92,1 %) | 36 | 32 | 0 |
 | NemoChonk Nano | Léger | 481/530 (90,8 %) | 47 | 31 | 0 |
-| Qwen 4 | Fort | 492/530 (92,8 %) | 35 | 20 | 0 |
-| Qwen 4 | Léger | 272/530 (51,3 %) | 255 | 52 | 0 |
+| Qwen 4 | Fort | 479/530 (90,4 %) | 48 | 20 | 0 |
+| Qwen 4 | Léger | 403/530 (76,0 %) | 123 | 80 | 0 |
 
 Une réussite exige un état final conforme et une réponse de clôture. Un effet indésirable correspond à une modification erronée des données hors graphiques. Les catégories peuvent se recouper. Le juge ne valide pas chaque affirmation du texte.
 
@@ -38,8 +38,8 @@ Une réussite exige un état final conforme et une réponse de clôture. Un effe
 | Muse Glimmer 1.5 | Léger | 9,9 s | 21,5 s | 2514 | 698 | 845 | 0 |
 | NemoChonk Nano | Fort | 56,5 s | 296,4 s | 2590 | 6 607 | 19 016 | 83 |
 | NemoChonk Nano | Léger | 20,0 s | 65,3 s | 2405 | 1 577 | 7 362 | 5 |
-| Qwen 4 | Fort | 33,0 s | 116,5 s | 2240 | 2 418 | 8 146 | 10 |
-| Qwen 4 | Léger | 5,5 s | 9,8 s | 1644 | 325 | 365 | 0 |
+| Qwen 4 | Fort | 35,7 s | 145,6 s | 2566 | 3 112 | 14 305 | 15 |
+| Qwen 4 | Léger | 8,6 s | 20,7 s | 2013 | 521 | 1 063 | 0 |
 
 Les tokens par réussite incluent les échecs. Les durées reflètent aussi la charge du serveur. Aucun plafond de tokens n’est demandé au serveur. Les troncatures éventuelles restent comptées.
 
@@ -49,13 +49,13 @@ Les tokens par réussite incluent les échecs. Les durées reflètent aussi la c
 |---|---:|---:|---:|---:|---:|
 | muse fort − léger | 530 | 13 | 22 | -1,70 | -4,34 à 0,94 |
 | nano fort − léger | 530 | 25 | 18 | 1,32 | -1,13 à 3,77 |
-| qwen fort − léger | 530 | 229 | 9 | 41,51 | 35,28 à 47,93 |
+| qwen fort − léger | 530 | 97 | 21 | 14,34 | 8,67 à 20,38 |
 | muse - nano fort | 530 | 24 | 31 | -1,32 | -4,34 à 1,51 |
 | muse - nano léger | 530 | 34 | 25 | 1,70 | -1,70 à 4,91 |
-| muse - qwen fort | 530 | 21 | 32 | -2,08 | -6,23 à 1,51 |
-| muse - qwen léger | 530 | 237 | 19 | 41,13 | 33,96 à 48,49 |
-| nano - qwen fort | 530 | 27 | 31 | -0,75 | -3,97 à 2,26 |
-| nano - qwen léger | 530 | 228 | 19 | 39,43 | 32,45 à 46,79 |
+| muse - qwen fort | 530 | 28 | 26 | 0,38 | -2,83 à 3,40 |
+| muse - qwen léger | 530 | 110 | 23 | 16,42 | 10,75 à 22,08 |
+| nano - qwen fort | 530 | 35 | 26 | 1,70 | -1,89 à 5,09 |
+| nano - qwen léger | 530 | 104 | 26 | 14,72 | 8,87 à 20,75 |
 
 ## Muse Glimmer 1.5 · résultats par type de tâche
 
@@ -115,22 +115,22 @@ Les tokens par réussite incluent les échecs. Les durées reflètent aussi la c
 
 | Domaine ou nombre de modifications attendues | Fort | Léger |
 |---|---:|---:|
-| Multi-domaines | 172/190 (90,5 %) | 72/190 (37,9 %) |
-| Analyse | 68/70 (97,1 %) | 52/70 (74,3 %) |
-| Projets | 36/40 (90,0 %) | 28/40 (70,0 %) |
-| Courriels | 69/70 (98,6 %) | 28/70 (40,0 %) |
-| Agenda | 86/90 (95,6 %) | 62/90 (68,9 %) |
-| CRM | 61/70 (87,1 %) | 30/70 (42,9 %) |
-| Aucun changement | 90/93 (96,8 %) | 81/93 (87,1 %) |
-| Une action | 312/330 (94,5 %) | 159/330 (48,2 %) |
-| Plusieurs actions | 90/107 (84,1 %) | 32/107 (29,9 %) |
+| Multi-domaines | 168/190 (88,4 %) | 129/190 (67,9 %) |
+| Analyse | 65/70 (92,9 %) | 60/70 (85,7 %) |
+| Projets | 36/40 (90,0 %) | 33/40 (82,5 %) |
+| Courriels | 67/70 (95,7 %) | 57/70 (81,4 %) |
+| Agenda | 83/90 (92,2 %) | 79/90 (87,8 %) |
+| CRM | 60/70 (85,7 %) | 45/70 (64,3 %) |
+| Aucun changement | 87/93 (93,5 %) | 80/93 (86,0 %) |
+| Une action | 301/330 (91,2 %) | 280/330 (84,8 %) |
+| Plusieurs actions | 91/107 (85,0 %) | 43/107 (40,2 %) |
 
 | Diagnostic | Fort | Léger |
 |---|---:|---:|
-| Erreur de format, même récupérée | 6 | 23 |
-| Limite de tours atteinte sans clôture | 1 | 0 |
-| Absence de clôture | 3 | 3 |
-| Succès sans appel d’outil | 0 | 2 |
+| Erreur de format, même récupérée | 35 | 22 |
+| Limite de tours atteinte sans clôture | 2 | 0 |
+| Absence de clôture | 3 | 4 |
+| Succès sans appel d’outil | 1 | 0 |
 | Erreurs techniques | 0 | 0 |
 
 ### Stabilité sur les répétitions communes
@@ -148,8 +148,8 @@ Les essais terminés dans les blocs incomplets sont comptés ici. La comparaison
 | Muse Glimmer 1.5 | Léger | 1120 | 1026 | 0 | 994 |
 | NemoChonk Nano | Fort | 660 | 607 | 0 | 19 016 |
 | NemoChonk Nano | Léger | 667 | 602 | 0 | 7 362 |
-| Qwen 4 | Fort | 1723 | 1579 | 0 | 12 550 |
-| Qwen 4 | Léger | 1723 | 878 | 0 | 466 |
+| Qwen 4 | Fort | 1320 | 1197 | 0 | 16 824 |
+| Qwen 4 | Léger | 1324 | 997 | 0 | 1 063 |
 
 
 [Protocole](../protocol/README.md) · [Données agrégées](analysis.json)
