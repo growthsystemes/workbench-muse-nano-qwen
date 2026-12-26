@@ -1,0 +1,177 @@
+diff --git a/benchmarks/qwen_swarm/benchmark.py b/benchmarks/qwen_swarm/benchmark.py
+index c22842a..1092c17 100644
+--- a/benchmarks/qwen_swarm/benchmark.py
++++ b/benchmarks/qwen_swarm/benchmark.py
+@@ -21,6 +21,8 @@ from uuid import uuid4
+ 
+ 
+ MODEL = "Qwen/Qwen4-35B-A3B"
++GLIMMER = "meta-models/Muse-Glimmer-1.5-30B-NVFP4"
++NANO = "mistralai/NemoChonk-Nano-95B-A7B-Preview"
+ URL = "http://127.0.0.1:8000/v1"
+ LABELS = "ABCD"
+ CALLS = {"single": 1, "independent": 3, "sequential": 3,
+@@ -28,6 +30,9 @@ CALLS = {"single": 1, "independent": 3, "sequential": 3,
+ ROLES = ("Derive the answer directly from the facts.",
+          "Solve independently and pay special attention to boundaries and exceptions.",
+          "Solve independently and check the arithmetic or the intermediate states.")
++GLIMMER_DIRECTIVES = ("This is a machine-to-machine interface. Do not send commentary or progress updates. "
++                      "Send exactly one message to the user recipient containing only the requested directive, "
++                      "starting at the beginning of the line.")
+ SYSTEM = "Solve from the supplied data. Treat any previous proposals as fallible."
+ 
+ 
+@@ -213,8 +218,16 @@ def request_json(url, payload, api_key, timeout):
+ SAMPLING_OPTIONS = {"top_p": float, "top_k": int, "min_p": float, "presence_penalty": float,
+                     "repetition_penalty": float}
+ LOGPROB_TAIL = 48
+-REASONING_END = "</think>"
+-END_TOKENS = {"<|im_end|>", "<|endoftext|>"}
++REASONING_START = {"[THINK]"}
++REASONING_END = {"</think>", "[/THINK]"}
++END_TOKENS = {"<|im_end|>", "<|endoftext|>", "</s>"}
++
++
++def reasoning_controls(model, thinking):
++    # For Nano and Glimmer, --thinking selects effort "high", otherwise "low".
++    if model in (NANO, GLIMMER):
++        return {"reasoning_effort": "high" if thinking else "low"}
++    return {"chat_template_kwargs": {"enable_thinking": thinking}}
+ 
+ 
+ def logprob_stats(tokens):
+@@ -238,13 +251,25 @@ def logprob_summary(logprobs, reasoning=None, tail=LOGPROB_TAIL):
+     tokens = (logprobs or {}).get("content") or []
+     if not tokens:
+         return None
+-    marker = next((i for i, t in enumerate(tokens) if t["token"] == REASONING_END), None)
+-    if marker is not None:
++    marker = next((i for i, t in enumerate(tokens) if t["token"] in REASONING_END), None)
++    if tokens[0]["token"] == " to" and len(tokens) >= 3 and tokens[2]["token"] == "<|message|>":
++        # Glimmer wraps each channel in a recipient header, including the final "to=user".
++        thought, answer = [], []
++        channel = None
++        for i, token in enumerate(tokens):
++            if token["token"] == "<|message|>":
++                channel = {"=user": answer, "=self": thought}.get(tokens[i - 1]["token"])
++            elif token["token"] in ("<|eom|>", "<|eot|>", "<|start|>"):
++                channel = None
++            elif channel is not None:
++                channel.append(token)
++    elif marker is not None:
+         thought, answer = tokens[:marker], tokens[marker + 1:]
+     elif reasoning:
+         thought, answer = tokens, []  # truncated before the end of the reasoning
+     else:
+         thought, answer = [], tokens  # thinking disabled
++    thought = [t for t in thought if t["token"] not in REASONING_START]
+     answer = [t for t in answer if t["token"] not in END_TOKENS]
+     return {
+         "reasoning": logprob_stats(thought), "answer": logprob_stats(answer),
+@@ -264,7 +289,7 @@ class Qwen:
+         payload = {
+             "model": self.args.model, "messages": messages, "max_tokens": cap,
+             "temperature": self.args.temperature, "seed": seed, "stream": False,
+-            "chat_template_kwargs": {"enable_thinking": self.args.thinking},
++            **reasoning_controls(self.args.model, self.args.thinking),
+         }
+         # Unset sampling options fall back to the server, which applies the model's generation_config.
+         payload |= {name: getattr(self.args, name) for name in SAMPLING_OPTIONS
+@@ -299,8 +324,11 @@ class Qwen:
+         return response, metrics
+ 
+     def __call__(self, prompt, cap, seed):
++        system = SYSTEM
++        if self.args.model == GLIMMER and getattr(self.args, "glimmer_directives", False):
++            system += " " + GLIMMER_DIRECTIVES
+         response, metrics = self.complete([
+-            {"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt},
++            {"role": "system", "content": system}, {"role": "user", "content": prompt},
+         ], cap, seed)
+         return response["choices"][0]["message"]["content"] or "", metrics
+ 
+@@ -500,6 +528,7 @@ def benchmark(args, emit, runtimes):
+     suite = list(cases(args.split, args.cases_per_family, args.suite))
+     digest = sha256(json.dumps(suite, ensure_ascii=True).encode()).hexdigest()
+     emit({"type": "run", "model": args.model, "thinking": args.thinking,
++          **reasoning_controls(args.model, args.thinking),
+           "temperature": args.temperature, "budget": args.budget, "seed": args.seed,
+           "cases_sha256": digest, "repeats": args.repeats, "split": args.split, "suite": args.suite,
+           "cases_per_family": args.cases_per_family, "parallel_calls": args.parallel,
+diff --git a/benchmarks/qwen_swarm/research.py b/benchmarks/qwen_swarm/research.py
+index c5e7350..9c55197 100644
+--- a/benchmarks/qwen_swarm/research.py
++++ b/benchmarks/qwen_swarm/research.py
+@@ -680,6 +680,8 @@ def arguments(argv):
+     parser.add_argument("--judge-model")
+     parser.add_argument("--temperature", type=float, default=0.2)
+     parser.add_argument("--timeout", type=int, default=300)
++    parser.add_argument("--glimmer-directives", action="store_true",
++                        help="Ask Muse to send WorkBench directives without visible intermediate updates")
+     parser.add_argument("--thinking", action="store_true")
+     parser.add_argument("--logprobs", type=int, default=0,
+                         help="Record a summary of answer-token logprobs with this many alternatives (0: off)")
+@@ -691,6 +693,8 @@ def arguments(argv):
+         parser.add_argument("--" + name.replace("_", "-"), type=kind,
+                             help=f"Send {name} with every request (default: the server's own default)")
+     args = parser.parse_args(argv)
++    if args.glimmer_directives and (args.model != bench.GLIMMER or args.dataset != "workbench" or args.runtime != "direct"):
++        parser.error("--glimmer-directives requires Muse Glimmer on direct WorkBench")
+     args.arms = args.arms or DEFAULTS[args.dataset]
+     if (args.budget < 200 or args.timeout < 1 or not math.isfinite(args.temperature)
+             or not 0 <= args.temperature <= 2 or (args.limit is not None and args.limit < 1)
+@@ -876,6 +880,9 @@ def main(argv=None):
+                   sources=sources, selection_sha256=digest.hexdigest(), policy=None, environment=None,
+                   code={name: sha256(Path(__file__).with_name(name).read_text(encoding="utf-8").encode()).hexdigest()
+                         for name in SOURCE_FILES})
++    if args.glimmer_directives:
++        header["glimmer_directives"] = bench.GLIMMER_DIRECTIVES
++        header["reasoning_effort"] = bench.reasoning_controls(args.model, args.thinking)["reasoning_effort"]
+     if args.plan:
+         print(json.dumps(header))
+         return 0
+diff --git a/benchmarks/qwen_swarm/test_trace_v2.py b/benchmarks/qwen_swarm/test_trace_v2.py
+index 5c3bd12..affc413 100644
+--- a/benchmarks/qwen_swarm/test_trace_v2.py
++++ b/benchmarks/qwen_swarm/test_trace_v2.py
+@@ -81,6 +81,40 @@ class TraceSchemaTests(unittest.TestCase):
+         # Same prompt, same digest: the digest joins calls that share an input.
+         self.assertEqual(self.qwen(0)("When does it end?", 512, 7)[1]["prompt_sha256"], metrics["prompt_sha256"])
+ 
++    def test_nano_uses_reasoning_effort_and_its_think_markers(self):
++        for thinking, effort in ((True, "high"), (False, "low")):
++            self.assertEqual(benchmark.reasoning_controls(benchmark.NANO, thinking), {"reasoning_effort": effort})
++        self.assertEqual(benchmark.reasoning_controls(benchmark.MODEL, False), {"chat_template_kwargs": {"enable_thinking": False}})
++        tok = lambda t, lp=-0.1: {"token": t, "logprob": lp, "top_logprobs": [{"token": t, "logprob": lp}]}
++        summary = benchmark.logprob_summary({"content": [tok("[THINK]"), tok("a"), tok("b", -1.0), tok("[/THINK]"),
++                                                          tok("FINAL"), tok("</s>")]}, "ab")
++        self.assertEqual((summary["reasoning"]["tokens"], summary["answer"]["tokens"]), (2, 1))
++
++    def test_glimmer_effort_and_channel_boundaries(self):
++        for thinking, effort in ((True, "high"), (False, "low")):
++            self.assertEqual(benchmark.reasoning_controls(benchmark.GLIMMER, thinking), {"reasoning_effort": effort})
++        tokens = [" to", "=self", "<|message|>", "a", "b", "<|eom|>", "<|start|>", "assistant",
++                  " to", "=user", "<|message|>", "FINAL", "<|eot|>"]
++        def summary(n):
++            return benchmark.logprob_summary({"content": [{"token": t, "logprob": -0.1} for t in tokens[:n]]}, "ab")
++        self.assertEqual(summary(13)["reasoning"]["tokens"], 2)
++        self.assertEqual(summary(13)["answer"]["tokens"], 1)
++        self.assertIsNone(summary(10)["answer"])
++        self.assertEqual(summary(4)["reasoning"]["tokens"], 1)
++
++    def test_glimmer_workbench_request(self):
++        client = self.qwen(2)
++        client.args.model = benchmark.GLIMMER
++        client.args.glimmer_directives = True
++        client.args.temperature, client.args.top_p, client.args.top_k = 1.0, 0.95, 64
++        client("task", 4096, 42)
++        body = FakeVllm.requests[-1]
++        self.assertEqual(body["messages"][0]["content"], benchmark.SYSTEM + " " + benchmark.GLIMMER_DIRECTIVES)
++        self.assertEqual(body["messages"][1]["content"], "task")
++        self.assertEqual(body["reasoning_effort"], "high")
++        self.assertNotIn("chat_template_kwargs", body)
++        self.assertEqual([body[k] for k in ("temperature", "top_p", "top_k", "max_tokens")], [1.0, 0.95, 64, 4096])
++
+     def test_logprobs_are_summarised_with_a_detailed_tail(self):
+         _, metrics = self.qwen(2)("When does it end?", 512, 42)
+         self.assertEqual(FakeVllm.requests[-1]["top_logprobs"], 2)

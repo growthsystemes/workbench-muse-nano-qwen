@@ -16,7 +16,7 @@ Protocole fixé avant la comparaison. Tâches, ordre, limites et score sont iden
 - `report.py` : calcul des indicateurs.
 - `schedule.sha256` : empreinte de l'ordre des essais, contrôlée au démarrage.
 
-`run.py` dépend du harnais `benchmarks/qwen_swarm` du dépôt [Adaptive Cognitive Orchestration](https://github.com/growthsystemes/adaptive-cognitive-orchestration/tree/273e32ccae75eecd599f8a8ba1f25494da201831) et se lance depuis ce dépôt, pas depuis celui-ci. La version de Qwen ajoute seulement l'acceptation du nom `Qwen/Qwen4-35B-A3B-FP8` annoncé par le serveur. Les tâches, les requêtes et le calcul des scores sont inchangés.
+`run.py` dépend du harnais `benchmarks/qwen_swarm` du dépôt [Adaptive Cognitive Orchestration](https://github.com/growthsystemes/adaptive-cognitive-orchestration/tree/96e6969d7e09583ec61960f2b347086a92717786), complété par [`harnais.patch`](harnais.patch) pour prendre en charge Muse et Nano. Il se lance depuis ce dépôt, pas depuis celui-ci. La version de Qwen ajoute seulement l'acceptation du nom `Qwen/Qwen4-35B-A3B-FP8` annoncé par le serveur. Les tâches, les requêtes et le calcul des scores sont inchangés.
 
 Second passage de Qwen, dans [`qwen/`](qwen/REGLE.md) :
 
