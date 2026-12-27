@@ -4,6 +4,8 @@
 
 Un agent seul, 530 tâches de bureau simulées (courriels, agenda, CRM, projets, analyse), deux heures par modèle, aucune erreur technique. Campagnes des 25 et 26 décembre 2026.
 
+> **[Étude approfondie des agents en environnement métier](results/etude-approfondie.md)** · Les 10 934 traces permettent de comparer les trois modèles sur les conflits d’agenda, les réaffectations, les conditions et les opérations CRM inachevées.
+
 > **Étude du 27 décembre.** [Quand faut-il laisser un agent réfléchir davantage ?](results/raisonnement/README.md) Sur les séries d’actions, Qwen passe de 42,5 % à 86,0 % de réussite avec raisonnement. Sur deux gabarits de création, il passe de 100 % à 45 %. [PDF](results/raisonnement/etude.pdf) · [Explorateur des 10 934 traces](results/raisonnement/explorateur.html)
 
 > **Mise à jour du 26 décembre.** Le premier passage de Qwen utilisait la consigne et les paramètres de Muse. Qwen a été rejoué avec la consigne d'origine du banc et les paramètres de sa fiche officielle. Les tableaux ci-dessous utilisent ce nouveau passage. [Comparaison des deux passages](#qwen--deux-passages)
