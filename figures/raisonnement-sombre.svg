@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360" role="img" aria-label="Qwen 4 gagne surtout sur les séries d’actions" font-family="system-ui, -apple-system, 'Segoe UI', 'Liberation Sans', Arial, sans-serif"><rect width="1000" height="360" rx="10" fill="#191919"/>
+<text x="28.0" y="38.0" font-size="21" fill="#efefef" text-anchor="start" font-weight="650">Qwen 4 gagne surtout sur les séries d’actions</text>
+<text x="28.0" y="62.0" font-size="14" fill="#9c9c9c" text-anchor="start" font-weight="400">Réussite sur les mêmes demandes avec les graines 42 et 1051. Les deux groupes sont disjoints.</text>
+<text x="28.0" y="103.0" font-size="16" fill="#efefef" text-anchor="start" font-weight="650">Deux écritures ou plus attendues</text>
+<text x="28.0" y="136.0" font-size="15" fill="#efefef" text-anchor="start" font-weight="400">Sans raisonnement</text>
+<rect x="200.0" y="122.0" width="590.0" height="18.0" rx="4" fill="#303030"/>
+<path d="M200.0 122.0h246.9q4 0 4 4v10.0q0 4 -4 4h-246.9z" fill="#338ced"/>
+<text x="970.0" y="136.0" font-size="16" fill="#efefef" text-anchor="end" font-weight="600">91/214  ·  42,5 %</text>
+<text x="28.0" y="169.0" font-size="15" fill="#efefef" text-anchor="start" font-weight="400">Avec raisonnement</text>
+<rect x="200.0" y="155.0" width="590.0" height="18.0" rx="4" fill="#303030"/>
+<path d="M200.0 155.0h503.3q4 0 4 4v10.0q0 4 -4 4h-503.3z" fill="#00a888"/>
+<text x="970.0" y="169.0" font-size="16" fill="#efefef" text-anchor="end" font-weight="600">184/214  ·  86,0 %</text>
+<text x="28.0" y="222.0" font-size="16" fill="#efefef" text-anchor="start" font-weight="650">Création directe d’un événement ou ajout d’un prospect</text>
+<text x="28.0" y="255.0" font-size="15" fill="#efefef" text-anchor="start" font-weight="400">Sans raisonnement</text>
+<rect x="200.0" y="241.0" width="590.0" height="18.0" rx="4" fill="#303030"/>
+<path d="M200.0 241.0h586.0q4 0 4 4v10.0q0 4 -4 4h-586.0z" fill="#338ced"/>
+<text x="970.0" y="255.0" font-size="16" fill="#efefef" text-anchor="end" font-weight="600">40/40  ·  100,0 %</text>
+<text x="28.0" y="288.0" font-size="15" fill="#efefef" text-anchor="start" font-weight="400">Avec raisonnement</text>
+<rect x="200.0" y="274.0" width="590.0" height="18.0" rx="4" fill="#303030"/>
+<path d="M200.0 274.0h261.5q4 0 4 4v10.0q0 4 -4 4h-261.5z" fill="#00a888"/>
+<text x="970.0" y="288.0" font-size="16" fill="#efefef" text-anchor="end" font-weight="600">18/40  ·  45,0 %</text>
+<text x="28.0" y="336.0" font-size="14" fill="#9c9c9c" text-anchor="start" font-weight="400">Les deux gabarits de création ont été repérés après lecture des résultats. Les 40 essais portent sur 20 demandes.</text>
+</svg>

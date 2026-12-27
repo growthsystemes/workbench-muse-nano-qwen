@@ -2,6 +2,8 @@
 
 **Muse et Nano se trompent surtout en faisant trop. Qwen avec raisonnement se trompe surtout en ne faisant rien.** Une partie des échecs communs vient aussi de WorkBench : certaines références appliquent une règle que la demande n'énonce pas.
 
+> **Complément du 27 décembre.** [Quand faut-il laisser un agent réfléchir davantage ?](raisonnement/README.md) La nouvelle étude compare les changements de verdict à tâche identique, la recherche d’un créneau, l’achèvement des lots et le coût des différents modes. Elle utilise exclusivement les traces publiques et simule une règle de choix du mode avant exécution.
+
 ## Sources
 
 | Source | Contenu | Usage |

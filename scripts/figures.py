@@ -395,7 +395,30 @@ def relecture(d, c):
     return s
 
 
-FIGURES = (protocole, compromis, temps, gabarits, echecs, signature, chronologie, decodage, temps_modele, couloirs, relecture)
+def raisonnement(d, c):
+    s = Svg(1000, 360, 'Qwen 4 gagne surtout sur les séries d’actions',
+            'Réussite sur les mêmes demandes avec les graines 42 et 1051. Les deux groupes sont disjoints.', c)
+    groups = [
+        ('Deux écritures ou plus attendues', lambda t: t['expected'] >= 2),
+        ('Création directe d’un événement ou ajout d’un prospect',
+         lambda t: d['templates'][t['group']]['libelle'] in ('Créer un événement', 'Ajouter un prospect')),
+    ]
+    for i, (name, keep) in enumerate(groups):
+        y = 103 + 119*i
+        s.text(28, y, name, 16, weight=650)
+        for j, profile in enumerate(('light', 'high')):
+            rows = [t for t in d['trials']['qwen'] if t['seed'] in (42, 1051) and t['profile'] == profile and keep(t)]
+            n, ok = len(rows), sum(t['ok'] for t in rows)
+            yy = y + 28 + j*33
+            s.text(28, yy+5, ('Sans raisonnement', 'Avec raisonnement')[j], 15)
+            s.rect(200, yy-9, 590, 18, 'grid', 4)
+            s.bar(200, yy-9, 590*ok/n, 18, ('less', 'qwen')[j])
+            s.text(970, yy+5, f'{ok}/{n}  ·  {fr(100*ok/n, 1)} %', 16, anchor='end', weight=600)
+    s.text(28, 336, 'Les deux gabarits de création ont été repérés après lecture des résultats. Les 40 essais portent sur 20 demandes.', 14, 'soft')
+    return s
+
+
+FIGURES = (raisonnement, protocole, compromis, temps, gabarits, echecs, signature, chronologie, decodage, temps_modele, couloirs, relecture)
 
 if __name__ == '__main__':
     d, folder = data(), ROOT/'figures'

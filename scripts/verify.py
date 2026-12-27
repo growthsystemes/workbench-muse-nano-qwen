@@ -63,4 +63,6 @@ for f in figures.FIGURES:
     for suffix, colors in figures.THEMES.items():
         assert (ROOT/f'figures/{f.__name__.replace("_", "-")}{suffix}.svg').read_text() == f(d, colors).out(), f.__name__
 print(f'{len(figures.FIGURES)} figures conformes aux données')
+import subprocess, sys
+subprocess.run([sys.executable, str(ROOT/'scripts/raisonnement.py'), '--check'], check=True)
 print('Tous les contrôles passent.')

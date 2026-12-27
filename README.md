@@ -4,6 +4,8 @@
 
 Un agent seul, 530 tâches de bureau simulées (courriels, agenda, CRM, projets, analyse), deux heures par modèle, aucune erreur technique. Campagnes des 25 et 26 décembre 2026.
 
+> **Étude du 27 décembre.** [Quand faut-il laisser un agent réfléchir davantage ?](results/raisonnement/README.md) Sur les séries d’actions, Qwen passe de 42,5 % à 86,0 % de réussite avec raisonnement. Sur deux gabarits de création, il passe de 100 % à 45 %. [PDF](results/raisonnement/etude.pdf) · [Explorateur des 10 934 traces](results/raisonnement/explorateur.html)
+
 > **Mise à jour du 26 décembre.** Le premier passage de Qwen utilisait la consigne et les paramètres de Muse. Qwen a été rejoué avec la consigne d'origine du banc et les paramètres de sa fiche officielle. Les tableaux ci-dessous utilisent ce nouveau passage. [Comparaison des deux passages](#qwen--deux-passages)
 
 <picture>
@@ -29,7 +31,7 @@ Première passe, sur les mêmes 530 tâches :
 | Qwen 4 35B, avec raisonnement | 479 (90,4 %) | **20** | 35,7 s | 145,6 s | 3 112 |
 | Qwen 4 35B, sans raisonnement | 403 (76,0 %) | 80 | 8,6 s | 20,7 s | 521 |
 
-Une réussite exige l'état final attendu et une réponse de clôture. Une modification erronée est une écriture qui n'aurait pas dû avoir lieu, hors graphiques. Les tokens par réussite incluent ceux des échecs. Le gras signale la meilleure valeur parmi les cinq premiers réglages.
+Une réussite exige l'état final attendu et une réponse de clôture. Le juge compte une modification erronée par essai si les données métier ont changé, hors graphiques, et que l’état attendu n’est pas atteint. Un lot partiellement exécuté peut donc compter. Les tokens par réussite incluent ceux des échecs. Le gras signale la meilleure valeur parmi les cinq premiers réglages.
 
 - **Muse léger face à Qwen avec raisonnement.** +2,1 points, IC 95 % de −1,3 à +5,3.
 - **Raisonnement fort.** Aucun gain démontré sur Muse (−1,7 point, de −4,3 à +0,9) ni sur Nano (+1,3 point, de −1,1 à +3,8), pour 8 et 4 fois plus de tokens par réussite. Sur Qwen, le raisonnement apporte 14,3 points (de 8,7 à 20,4).
@@ -88,6 +90,19 @@ Pour Qwen, les verdicts variables incluent une troisième passe sur 106 tâches.
 
 [Analyse complète, carte des 53 gabarits et recommandations](results/analyse-traces.md)
 
+### Quand le raisonnement aide-t-il ?
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/raisonnement-sombre.svg">
+  <img src="figures/raisonnement.svg" alt="Avec raisonnement, Qwen gagne 93 réussites nettes sur les séries d’actions et en perd 22 sur deux gabarits de création.">
+</picture>
+
+Sur les deux graines complètes de Qwen, 95 échecs deviennent des réussites et deux réussites deviennent des échecs sur les tâches à plusieurs écritures. En revanche, la création directe d’un événement et l’ajout d’un prospect concentrent 22 des 43 régressions de Qwen. Sur ces deux gabarits réunis, Muse et Nano réussissent aussi mieux en mode léger.
+
+**Simulation exploratoire.** Choisir Qwen sans raisonnement pour ces deux gabarits et avec raisonnement ailleurs donne 985 réussites sur 1 060 et 25 effets de bord, contre 963 et 41 avec raisonnement systématique. Les deux gabarits ont été choisis après examen des résultats. Cette règle reste à tester sur des demandes inédites.
+
+[Lire l’étude, les exemples et les limites](results/raisonnement/README.md) · [Consulter les simulations](results/raisonnement/simulation.csv)
+
 ## Énergie et GPU
 
 <picture>
@@ -142,6 +157,7 @@ En gras, les réglages retenus. C'est surtout la consigne de Muse qui pénalisai
 | [`data/schedule.json`](data/schedule.json) | Ordre des essais, fixé avant la campagne |
 | [`results/tableaux.md`](results/tableaux.md) | Tous les tableaux, écarts appariés et intervalles |
 | [`results/analyse-traces.md`](results/analyse-traces.md) | Analyse des échecs et des traces |
+| [`results/raisonnement/`](results/raisonnement/README.md) | Étude par type de demande, PDF, explorateur hors ligne et sept tables de calcul |
 | [`results/echecs.csv`](results/echecs.csv) | Les 358 échecs de la première passe, classés par catégorie |
 | [`results/energie.md`](results/energie.md) | Énergie et performances du GPU |
 | [`data/gpu/`](data/gpu) | Relevés du GPU toutes les 15 secondes, et compteurs du serveur dans `serveur.json` |
@@ -158,6 +174,7 @@ Pour recalculer les chiffres depuis les essais (Python 3.10 ou plus, sans dépen
 ```bash
 python3 scripts/verify.py     # vérifie les chiffres et les figures
 python3 scripts/figures.py    # redessine les figures
+python3 scripts/raisonnement.py  # recalcule les tables de l’étude et l’explorateur
 ```
 
 ### Colonnes principales de `trials.csv`

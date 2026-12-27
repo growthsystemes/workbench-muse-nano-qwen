@@ -1,0 +1,21 @@
+profil,cas,gabarit,graine_avec,ok_avec,graine_sans,ok_sans
+Ml,calendar/108,Créer un événement,1051,False,42,True
+Ml,calendar/105,Créer un événement,1051,False,42,True
+Ml,multi_domain/29,Réunion avec l'expéditeur d'un courriel,42,True,1051,True
+Ml,calendar/103,Créer un événement,1051,False,42,True
+Ml,multi_domain/22,Réunion avec l'expéditeur d'un courriel,42,True,1051,True
+Ml,calendar/106,Créer un événement,42,False,1051,True
+Mh,multi_domain/20,Réunion avec l'expéditeur d'un courriel,42,False,1051,True
+Mh,multi_domain/43,Réunion si aucun courriel reçu,42,True,1051,True
+Mh,multi_domain/27,Réunion avec l'expéditeur d'un courriel,42,False,1051,True
+Mh,multi_domain/48,Réunion si aucun courriel reçu,1051,False,42,True
+Mh,multi_domain/24,Réunion avec l'expéditeur d'un courriel,42,False,1051,True
+Mh,multi_domain/21,Réunion avec l'expéditeur d'un courriel,42,True,1051,True
+Mh,calendar/100,Créer un événement,1051,False,42,True
+Mh,multi_domain/44,Réunion si aucun courriel reçu,42,False,1051,True
+Mh,calendar/107,Créer un événement,1051,False,42,True
+Qh,multi_domain/27,Réunion avec l'expéditeur d'un courriel,1051,False,42,True
+Qh,multi_domain/24,Réunion avec l'expéditeur d'un courriel,42,False,1051,True
+Qh,multi_domain/26,Réunion avec l'expéditeur d'un courriel,1051,True,42,True
+Qh,multi_domain/25,Réunion avec l'expéditeur d'un courriel,42,True,1051,True
+Qh,calendar/106,Créer un événement,1051,False,42,False
