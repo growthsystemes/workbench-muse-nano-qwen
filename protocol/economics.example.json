@@ -1,0 +1,21 @@
+{
+  "currency": "EUR",
+  "wallPowerIdleW": null,
+  "wallPowerLoadW": null,
+  "serverHoursPerYear": null,
+  "loadHoursPerYear": null,
+  "coolingMultiplier": null,
+  "electricityEurPerKWh": null,
+  "hardwareEur": null,
+  "depreciationYears": null,
+  "maintenanceEurPerYear": null,
+  "successfulTasksPerYear": null,
+  "api": {
+    "date": null,
+    "source": null,
+    "uncachedInputEurPerMillion": null,
+    "cachedInputEurPerMillion": null,
+    "outputEurPerMillion": null,
+    "reasoningIncludedInOutput": null
+  }
+}

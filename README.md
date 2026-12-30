@@ -1,5 +1,7 @@
 # WorkBench · Muse Glimmer, NemoChonk Nano et Qwen 4 comparés comme agents
 
+[Recalcul des graphiques et campagnes isolées](protocol/ISOLATED.md) · [Export agrégé du site](results/site-benchmarks.json)
+
 **À qualité proche (90 à 93 % de réussite), Muse Glimmer en raisonnement léger est le plus rapide.** Qwen 4 avec raisonnement fait le moins de modifications erronées. Les écarts de réussite entre les cinq premiers réglages ne sont pas statistiquement établis. Sans raisonnement, Qwen reste nettement derrière.
 
 Un agent seul, 530 tâches de bureau simulées (courriels, agenda, CRM, projets, analyse), deux heures par modèle, aucune erreur technique. Campagnes des 25 et 26 décembre 2026.

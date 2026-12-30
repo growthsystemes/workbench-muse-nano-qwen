@@ -65,4 +65,14 @@ for f in figures.FIGURES:
 print(f'{len(figures.FIGURES)} figures conformes aux données')
 import subprocess, sys
 subprocess.run([sys.executable, str(ROOT/'scripts/raisonnement.py'), '--check'], check=True)
+
+import export_site
+public, audit = export_site.historical()
+if export_site.OUT.read_text() != export_site.serialize(public):
+    raise ValueError('Run scripts/export_site.py to refresh results/site-benchmarks.json')
+print('Export agrégé vérifié.')
+if len(sys.argv) > 1:
+    for folder in sys.argv[1:]:
+        meta, rows, config, report = export_site.load_window(Path(folder))
+        print(export_site.serialize(report))
 print('Tous les contrôles passent.')

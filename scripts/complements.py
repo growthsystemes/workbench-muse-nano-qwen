@@ -11,15 +11,17 @@ SLOTS, WINDOW = 15, 7020
 
 
 def load(run):
-    return [json.loads(line) for line in (ROOT/f'data/{run}/trials.jsonl').open()]
+    return [json.loads(line) for line in (ROOT/f'data/{run}/trials.jsonl').read_text().splitlines()]
 
 
-def bootstrap(delta, family, seed=20261225):
+def bootstrap(delta, family, seed=20261225, *, raw=False):
     """Intervalle à 95 %, tirage par gabarit, stratifié par domaine. delta : {gabarit: somme sur ses 10 tâches}."""
     rng, strata = random.Random(seed), defaultdict(list)
     for g in sorted(delta):
         strata[family[g]].append(delta[g])
     draws = sorted(sum(sum(rng.choices(v, k=len(v))) for v in strata.values())/5.3 for _ in range(2000))
+    if raw:
+        return [draws[50], draws[1949]]
     return [round(sum(delta.values())/5.3, 2), round(draws[50], 2), round(draws[1949], 2)]
 
 

@@ -1,7 +1,8 @@
 """Qwen settings: vendor sampling x system prompt. Reuses the frozen wb2h-v1 harness unchanged."""
 from pathlib import Path
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'workbench-2h-v1'))
+root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root if (root/'run.py').exists() else root/'workbench-2h-v1'))
 import run as x
 
 HIST, MUSE = x.b.SYSTEM, x.b.SYSTEM + ' ' + x.b.GLIMMER_DIRECTIVES
